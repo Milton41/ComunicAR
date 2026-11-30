@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ComuniCAR - Construir mensaje</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header class="encabezado">
+
+        <button onclick="location.href='categorias.html'">
+            ←
+        </button>
+
+        <h1>Construir mensaje</h1>
+
+    </header>
+
+
+    <main>
+
+        <!-- CONTROLES DE BARRIDO -->
+
+        <section class="controles-barrido">
+
+            <h2>Acceso con pulsadores</h2>
+
+            <button id="boton-barrido">
+                🔘 ACTIVAR BARRIDO
+            </button>
+
+            <button id="boton-pausar-barrido">
+                ⏸️ PAUSAR
+            </button>
+
+            <label for="velocidad-barrido">
+                Velocidad del barrido:
+            </label>
+
+            <select id="velocidad-barrido">
+
+                <option value="3000">
+                    Muy lento - 3 segundos
+                </option>
+
+                <option value="2000">
+                    Lento - 2 segundos
+                </option>
+
+                <option value="1500" selected>
+                    Normal - 1,5 segundos
+                </option>
+
+                <option value="1000">
+                    Rápido - 1 segundo
+                </option>
+
+            </select>
+
+        </section>
+
+
+        <!-- MENSAJE CONSTRUIDO -->
+
+        <section class="seccion-mensaje">
+
+            <h2>Tu mensaje</h2>
+
+            <div id="mensaje-seleccionado">
+                Todavía no seleccionaste pictogramas.
+            </div>
+
+            <button
+                class="boton-borrar"
+                onclick="limpiarMensaje()">
+
+                🗑️ BORRAR MENSAJE
+
+            </button>
+
+        </section>
+
+
+        <!-- PICTOGRAMAS -->
+
+        <section class="seccion-pictogramas">
+
+            <h2>Seleccioná una opción</h2>
+
+            <div
+                id="contenedor-pictogramas"
+                class="grilla">
+            </div>
+
+        </section>
+
+
+        <!-- PAGINACIÓN -->
+
+        <div class="navegacion-paginas">
+
+            <button
+                id="anterior"
+                onclick="cambiarPagina(-1)">
+
+                ← Anterior
+
+            </button>
+
+            <span id="numero-pagina">
+                Página 1
+            </span>
+
+            <button
+                id="siguiente"
+                onclick="cambiarPagina(1)">
+
+                Siguiente →
+
+            </button>
+
+        </div>
+
+
+        <!-- CONTINUAR -->
+
+        <button
+            id="continuar"
+            class="boton-comenzar">
+
+            CONTINUAR →
+
+        </button>
+
+    </main>
+
+
+    <script src="js/mensaje.js"></script>
+
+</body>
+
+</html>

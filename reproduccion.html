@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ComuniCAR - Tu mensaje</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+
+        <button onclick="location.href='mensaje.html'">
+            ←
+        </button>
+
+        <h1>Tu mensaje</h1>
+
+    </header>
+
+
+    <main class="pantalla-reproduccion">
+
+        <section class="mensaje-construido">
+
+            <h2>Mensaje construido</h2>
+
+            <!-- PICTOGRAMAS SELECCIONADOS -->
+
+            <div
+                id="pictogramas-finales"
+                class="pictogramas-finales">
+            </div>
+
+
+            <!-- TEXTO DEL MENSAJE -->
+
+            <div id="mensaje-final">
+                No hay ningún mensaje seleccionado.
+            </div>
+
+        </section>
+
+
+        <!-- ACCIONES -->
+
+        <section class="acciones-mensaje">
+
+            <button
+                class="boton-accion"
+                onclick="reproducirMensaje()">
+
+                🔊 REPRODUCIR
+
+            </button>
+
+
+            <button
+                class="boton-accion"
+                onclick="guardarFrase()">
+
+                💾 GUARDAR FRASE
+
+            </button>
+
+
+            <button
+                class="boton-accion boton-volver"
+                onclick="location.href='categorias.html'">
+
+                🏠 VOLVER A CATEGORÍAS
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <script src="js/reproduccion.js"></script>
+
+</body>
+
+</html>

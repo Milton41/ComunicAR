@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>ComuniCAR - Editar pictograma</title>
+
+    <link
+        rel="stylesheet"
+        href="css/estilos.css">
+
+</head>
+
+<body>
+
+    <header class="encabezado">
+
+        <button onclick="history.back()">
+            ←
+        </button>
+
+        <h1>Editar pictograma</h1>
+
+    </header>
+
+
+    <main class="pantalla-editar">
+
+        <section class="formulario-pictograma">
+
+            <div
+                id="imagen-pictograma"
+                class="vista-pictograma">
+            </div>
+
+
+            <label for="nombre">
+                Nombre del pictograma
+            </label>
+
+            <input
+                type="text"
+                id="nombre">
+
+
+            <label for="palabra">
+                Palabra para la voz
+            </label>
+
+            <input
+                type="text"
+                id="palabra">
+
+
+            <label for="imagen">
+                Nombre de la imagen
+            </label>
+
+            <input
+                type="text"
+                id="imagen">
+
+
+            <button
+                id="guardar"
+                class="boton-comenzar">
+
+                💾 GUARDAR CAMBIOS
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <script src="js/editar-pictograma.js"></script>
+
+</body>
+
+</html>
