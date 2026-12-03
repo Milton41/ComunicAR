@@ -1,16 +1,32 @@
+```javascript
 const contenedor =
     document.getElementById(
         "contenedor-categorias-edicion"
     );
 
 
-fetch("php/categorias.php")
+// ==========================================
+// CARGAR CATEGORÍAS
+// ==========================================
 
-    .then(function(respuesta) {
-        return respuesta.json();
-    })
+async function cargarCategorias() {
 
-    .then(function(categorias) {
+    try {
+
+        const respuesta =
+            await fetch("datos/categorias.json");
+
+        if (!respuesta.ok) {
+            throw new Error(
+                "No se pudo cargar categorias.json"
+            );
+        }
+
+        const categorias =
+            await respuesta.json();
+
+        contenedor.innerHTML = "";
+
 
         categorias.forEach(function(categoria) {
 
@@ -25,7 +41,8 @@ fetch("php/categorias.php")
             tarjeta.innerHTML = `
 
                 <img
-                    src="imagenes/${categoria.imagen}">
+                    src="imagenes/${categoria.imagen}"
+                    alt="${categoria.nombre}">
 
                 <span>
                     ${categoria.nombre}
@@ -53,11 +70,12 @@ fetch("php/categorias.php")
 
         });
 
-    })
+    } catch (error) {
 
-    .catch(function(error) {
-
-        console.error(error);
+        console.error(
+            "Error al cargar categorías:",
+            error
+        );
 
         contenedor.innerHTML = `
             <p>
@@ -66,4 +84,17 @@ fetch("php/categorias.php")
             </p>
         `;
 
-    });
+    }
+
+}
+
+
+// ==========================================
+// INICIAR
+// ==========================================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    cargarCategorias
+);
+```
