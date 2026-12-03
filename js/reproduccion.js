@@ -24,13 +24,11 @@ if (seleccionados.length > 0) {
 
     texto = seleccionados.map(function(pictograma) {
 
-        if (pictograma.palabra) {
-            return pictograma.palabra;
-        }
+    return pictograma.texto_voz ||
+           pictograma.palabra ||
+           pictograma.nombre;
 
-        return pictograma.nombre;
-
-    }).join(" ");
+}).join(" ");
 
 
     mensajeFinal.textContent = texto;
