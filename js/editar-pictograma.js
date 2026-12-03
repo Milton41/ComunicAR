@@ -3,6 +3,7 @@ const parametros =
         window.location.search
     );
 
+
 const id =
     parametros.get("id");
 
@@ -10,11 +11,14 @@ const id =
 const nombre =
     document.getElementById("nombre");
 
+
 const palabra =
     document.getElementById("palabra");
 
+
 const imagen =
     document.getElementById("imagen");
+
 
 const vista =
     document.getElementById(
@@ -23,52 +27,46 @@ const vista =
 
 
 // ==========================================
-// CARGAR PICTOGRAMA
+// VERIFICAR ID
 // ==========================================
 
-async function cargarPictograma() {
+if (!id) {
 
-    try {
+    alert(
+        "No se recibió el ID del pictograma."
+    );
 
-        let pictogramas = [];
+}
 
 
-        // ==========================================
-        // BUSCAR PICTOGRAMAS PERSONALIZADOS
-        // ==========================================
+// ==========================================
+// CARGAR PICTOGRAMAS
+// ==========================================
 
-        const datosGuardados =
-            localStorage.getItem(
-                "pictogramasPersonalizados"
+fetch("datos/pictogramas.json")
+    .then(function(respuesta) {
+
+        if (!respuesta.ok) {
+            throw new Error(
+                "No se pudo cargar pictogramas.json"
             );
-
-
-        if (datosGuardados) {
-
-            pictogramas =
-                JSON.parse(datosGuardados);
-
-        } else {
-
-            // ==========================================
-            // CARGAR DESDE JSON
-            // ==========================================
-
-            const respuesta =
-                await fetch(
-                    "datos/pictogramas.json"
-                );
-
-            if (!respuesta.ok) {
-                throw new Error(
-                    "No se pudo cargar pictogramas.json"
-                );
-            }
-
-            pictogramas =
-                await respuesta.json();
-
         }
+
+        return respuesta.json();
+
+    })
+    .then(function(pictogramas) {
+
+        console.log(
+            "ID recibido:",
+            id
+        );
+
+
+        console.log(
+            "Pictogramas:",
+            pictogramas
+        );
 
 
         // ==========================================
@@ -87,6 +85,12 @@ async function cargarPictograma() {
             );
 
 
+        console.log(
+            "Pictograma encontrado:",
+            pictograma
+        );
+
+
         if (!pictograma) {
 
             alert(
@@ -97,14 +101,8 @@ async function cargarPictograma() {
         }
 
 
-        console.log(
-            "Pictograma encontrado:",
-            pictograma
-        );
-
-
         // ==========================================
-        // CARGAR DATOS EN EL FORMULARIO
+        // CARGAR CAMPOS
         // ==========================================
 
         nombre.value =
@@ -112,9 +110,7 @@ async function cargarPictograma() {
 
 
         palabra.value =
-            pictograma.texto_voz ||
-            pictograma.palabra ||
-            pictograma.nombre;
+            pictograma.texto_voz;
 
 
         imagen.value =
@@ -133,35 +129,33 @@ async function cargarPictograma() {
 
         `;
 
-    } catch (error) {
+    })
+    .catch(function(error) {
 
         console.error(
-            "Error al cargar pictograma:",
+            "ERROR:",
             error
         );
+
 
         alert(
             "No se pudo cargar el pictograma."
         );
 
-    }
-
-}
+    });
 
 
 // ==========================================
-// ACTUALIZAR VISTA DE IMAGEN
+// VISTA PREVIA DE IMAGEN
 // ==========================================
 
 imagen.addEventListener(
     "input",
     function() {
 
-        const nombreImagen =
-            imagen.value.trim();
-
-
-        if (nombreImagen === "") {
+        if (
+            imagen.value.trim() === ""
+        ) {
 
             vista.innerHTML = "";
 
@@ -172,7 +166,7 @@ imagen.addEventListener(
         vista.innerHTML = `
 
             <img
-                src="imagenes/${nombreImagen}"
+                src="imagenes/${imagen.value.trim()}"
                 alt="Vista previa">
 
         `;
@@ -182,175 +176,19 @@ imagen.addEventListener(
 
 
 // ==========================================
-// GUARDAR CAMBIOS
+// GUARDAR
 // ==========================================
 
 document.getElementById(
     "guardar"
-).onclick = async function() {
-
-
-    const nuevoNombre =
-        nombre.value.trim();
-
-
-    const nuevaPalabra =
-        palabra.value.trim();
-
-
-    const nuevaImagen =
-        imagen.value.trim();
-
-
-    // ==========================================
-    // VALIDAR
-    // ==========================================
-
-    if (
-        nuevoNombre === "" ||
-        nuevaPalabra === "" ||
-        nuevaImagen === ""
-    ) {
+).addEventListener(
+    "click",
+    function() {
 
         alert(
-            "Completá todos los campos."
-        );
-
-        return;
-    }
-
-
-    const confirmar =
-        confirm(
-            "¿Querés guardar los cambios?"
-        );
-
-
-    if (!confirmar) {
-        return;
-    }
-
-
-    try {
-
-        let pictogramas = [];
-
-
-        // ==========================================
-        // OBTENER DATOS ACTUALES
-        // ==========================================
-
-        const datosGuardados =
-            localStorage.getItem(
-                "pictogramasPersonalizados"
-            );
-
-
-        if (datosGuardados) {
-
-            pictogramas =
-                JSON.parse(datosGuardados);
-
-        } else {
-
-            const respuesta =
-                await fetch(
-                    "datos/pictogramas.json"
-                );
-
-            if (!respuesta.ok) {
-                throw new Error(
-                    "No se pudo cargar pictogramas.json"
-                );
-            }
-
-            pictogramas =
-                await respuesta.json();
-
-        }
-
-
-        // ==========================================
-        // BUSCAR PICTOGRAMA
-        // ==========================================
-
-        const posicion =
-            pictogramas.findIndex(
-                function(item) {
-
-                    return String(
-                        item.id_pictograma
-                    ) === String(id);
-
-                }
-            );
-
-
-        if (posicion === -1) {
-
-            alert(
-                "No se encontró el pictograma."
-            );
-
-            return;
-        }
-
-
-        // ==========================================
-        // ACTUALIZAR
-        // ==========================================
-
-        pictogramas[posicion].nombre =
-            nuevoNombre;
-
-
-        pictogramas[posicion].texto_voz =
-            nuevaPalabra;
-
-
-        pictogramas[posicion].imagen =
-            nuevaImagen;
-
-
-        // ==========================================
-        // GUARDAR EN LOCALSTORAGE
-        // ==========================================
-
-        localStorage.setItem(
-            "pictogramasPersonalizados",
-            JSON.stringify(pictogramas)
-        );
-
-
-        alert(
-            "✅ Cambios guardados correctamente."
-        );
-
-
-        history.back();
-
-
-    } catch (error) {
-
-        console.error(
-            "Error al guardar:",
-            error
-        );
-
-        alert(
-            "No se pudieron guardar los cambios."
+            "La carga funciona correctamente. La función de guardar la agregamos en el siguiente paso."
         );
 
     }
-
-};
-
-
-// ==========================================
-// INICIAR
-// ==========================================
-
-document.addEventListener(
-    "DOMContentLoaded",
-    cargarPictograma
 );
+
