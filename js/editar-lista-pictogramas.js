@@ -1,4 +1,3 @@
-```javascript
 const contenedor = document.getElementById(
     "contenedor-pictogramas-edicion"
 );
@@ -167,4 +166,5 @@ fetch("datos/pictogramas.json")
         `;
 
     });
-```
+
+
