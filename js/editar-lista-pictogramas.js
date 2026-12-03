@@ -1,4 +1,3 @@
-```javascript
 const contenedor =
     document.getElementById(
         "contenedor-pictogramas-edicion"
@@ -213,4 +212,4 @@ document.addEventListener(
     "DOMContentLoaded",
     cargarPictogramas
 );
-```
+
