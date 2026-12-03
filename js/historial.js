@@ -1,3 +1,4 @@
+```javascript
 const contenedor = document.getElementById("contenedor-historial");
 
 
@@ -30,11 +31,11 @@ function cargarHistorial() {
         // Si no hay frases
         if (historial.length === 0) {
 
-            contenedor.innerHTML = 
+            contenedor.innerHTML = `
                 <p class="historial-vacio">
                     Todavía no hay frases guardadas.
                 </p>
-            ;
+            `;
 
             return;
         }
@@ -64,7 +65,7 @@ function cargarHistorial() {
                 "Fecha no disponible";
 
 
-            tarjeta.innerHTML = 
+            tarjeta.innerHTML = `
 
                 <div class="texto-historial">
 
@@ -96,7 +97,7 @@ function cargarHistorial() {
 
                 </div>
 
-            ;
+            `;
 
 
             // ==========================================
@@ -142,13 +143,13 @@ function cargarHistorial() {
         );
 
 
-        contenedor.innerHTML = 
+        contenedor.innerHTML = `
 
             <p class="historial-vacio">
                 No se pudo cargar el historial.
             </p>
 
-        ;
+        `;
 
     }
 
@@ -276,3 +277,4 @@ document.addEventListener(
     "DOMContentLoaded",
     cargarHistorial
 );
+```
