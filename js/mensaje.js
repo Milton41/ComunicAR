@@ -55,38 +55,33 @@ const velocidadBarrido =
 // CARGAR PICTOGRAMAS DESDE SQLITE
 // ========================================
 
+// ========================================
+// CARGAR PICTOGRAMAS DESDE JSON
+// ========================================
+
 async function cargarPictogramas() {
 
     try {
 
-        console.log("Iniciando carga de pictogramas...");
+        console.log("Cargando pictogramas desde JSON...");
 
-        // Iniciar la base de datos
-        const resultado = await iniciarBaseDatos();
+        const respuesta = await fetch("datos/pictogramas.json");
 
-        if (!resultado) {
-            throw new Error("No se pudo iniciar SQLite");
+        if (!respuesta.ok) {
+            throw new Error("No se pudo cargar pictogramas.json");
         }
 
-        console.log("SQLite iniciado correctamente.");
+        const todosLosPictogramas = await respuesta.json();
 
-        // Consultar pictogramas de la categoría seleccionada
-        const resultadoPictogramas = await CapacitorSQLite.query({
+        // Filtrar solamente los pictogramas
+        // de la categoría seleccionada
+        pictogramas = todosLosPictogramas.filter(function(pictograma) {
 
-            database: "comunicar",
-
-            statement:
-                "SELECT * FROM pictogramas WHERE id_categoria = ? ORDER BY id_pictograma",
-
-            values: [
-                String(categoria)
-            ]
+            return String(pictograma.id_categoria) === String(categoria);
 
         });
 
-        pictogramas = resultadoPictogramas.values || [];
-
-        console.log("Pictogramas recibidos:", pictogramas);
+        console.log("Pictogramas de la categoría:", pictogramas);
 
         if (pictogramas.length === 0) {
 
@@ -94,11 +89,9 @@ async function cargarPictogramas() {
                 "<p>No hay pictogramas en esta categoría.</p>";
 
             return;
-
         }
 
         mostrarPictogramas();
-
         actualizarMensaje();
 
     } catch (error) {
@@ -112,9 +105,7 @@ async function cargarPictogramas() {
 
 }
 
-// Ejecutar la carga
 cargarPictogramas();
-
 
 
 // ========================================
