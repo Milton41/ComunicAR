@@ -105,34 +105,51 @@ async function cargarPictogramas() {
     try {
 
         console.log(
-            "Cargando pictogramas desde JSON..."
+            "Cargando pictogramas..."
         );
 
+        let todosLosPictogramas;
 
-        const respuesta =
-            await fetch(
-                "datos/pictogramas.json"
+        const personalizados =
+            localStorage.getItem(
+                "pictogramasPersonalizados"
             );
 
+        if (personalizados) {
 
-        if (!respuesta.ok) {
-
-            throw new Error(
-                "No se pudo cargar pictogramas.json"
+            console.log(
+                "Usando pictogramas personalizados"
             );
 
+            todosLosPictogramas =
+                JSON.parse(personalizados);
+
+        } else {
+
+            console.log(
+                "No hay personalizados. Usando JSON original."
+            );
+
+            const respuesta =
+                await fetch(
+                    "datos/pictogramas.json"
+                );
+
+            if (!respuesta.ok) {
+
+                throw new Error(
+                    "No se pudo cargar pictogramas.json"
+                );
+            }
+
+            todosLosPictogramas =
+                await respuesta.json();
         }
-
-
-        const todosLosPictogramas =
-            await respuesta.json();
-
 
         console.log(
             "Todos los pictogramas:",
             todosLosPictogramas
         );
-
 
         // ========================================
         // FILTRAR POR CATEGORÍA
