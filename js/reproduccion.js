@@ -121,12 +121,45 @@ function guardarFrase() {
 
     if (seleccionados.length === 0) {
 
-        alert(
-            "No hay ningún mensaje para guardar."
-        );
-
+        alert("No hay ningún mensaje para guardar.");
         return;
     }
+
+    // Obtener las frases guardadas actualmente
+    let frasesGuardadas = JSON.parse(
+        localStorage.getItem("frasesGuardadas") || "[]"
+    );
+
+    // Crear la nueva frase
+    const nuevaFrase = {
+
+        id_frase: Date.now(),
+
+        id_usuario: 1,
+
+        texto: texto,
+
+        pictogramas: seleccionados,
+
+        fecha: new Date().toLocaleString("es-AR")
+    };
+
+    // Agregar la nueva frase
+    frasesGuardadas.push(nuevaFrase);
+
+    // Guardar nuevamente en el navegador
+    localStorage.setItem(
+        "frasesGuardadas",
+        JSON.stringify(frasesGuardadas)
+    );
+
+    console.log(
+        "Frase guardada correctamente:",
+        nuevaFrase
+    );
+
+    alert("Frase guardada correctamente.");
+}
 
 
     // ========================================
