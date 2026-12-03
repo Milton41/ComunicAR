@@ -1,7 +1,6 @@
 const contenedor = document.getElementById("contenedor-historial");
 
 function cargarHistorial() {
-
     try {
 
         // Obtener las frases guardadas en localStorage
