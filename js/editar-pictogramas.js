@@ -1,4 +1,3 @@
-```javascript
 const contenedor =
     document.getElementById(
         "contenedor-categorias-edicion"
@@ -97,4 +96,4 @@ document.addEventListener(
     "DOMContentLoaded",
     cargarCategorias
 );
-```
+
