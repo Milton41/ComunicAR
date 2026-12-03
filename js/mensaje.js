@@ -1,22 +1,35 @@
 const contenedor =
-    document.getElementById("contenedor-pictogramas");
+    document.getElementById(
+        "contenedor-pictogramas"
+    );
 
 const mensaje =
-    document.getElementById("mensaje-seleccionado");
+    document.getElementById(
+        "mensaje-seleccionado"
+    );
 
 const parametros =
-    new URLSearchParams(window.location.search);
+    new URLSearchParams(
+        window.location.search
+    );
 
 const categoria =
     parametros.get("categoria");
 
+
 let pictogramas = [];
 
-let seleccionados = JSON.parse(
-    localStorage.getItem("mensajeSeleccionado") || "[]"
-);
+
+let seleccionados =
+    JSON.parse(
+        localStorage.getItem(
+            "mensajeSeleccionado"
+        ) || "[]"
+    );
+
 
 let paginaActual = 0;
+
 
 const pictogramasPorPagina = 4;
 
@@ -34,15 +47,21 @@ let indiceBarrido = 0;
 let intervaloBarrido = null;
 
 
-// Elementos de control
+// ========================================
+// ELEMENTOS DE CONTROL
+// ========================================
 
 const botonBarrido =
-    document.getElementById("boton-barrido");
+    document.getElementById(
+        "boton-barrido"
+    );
+
 
 const botonPausarBarrido =
     document.getElementById(
         "boton-pausar-barrido"
     );
+
 
 const velocidadBarrido =
     document.getElementById(
@@ -50,18 +69,48 @@ const velocidadBarrido =
     );
 
 
+const botonAnterior =
+    document.getElementById(
+        "anterior"
+    );
+
+
+const botonSiguiente =
+    document.getElementById(
+        "siguiente"
+    );
+
+
+const botonBorrar =
+    document.getElementById(
+        "borrar"
+    );
+
+
+const botonContinuar =
+    document.getElementById(
+        "continuar"
+    );
+
+
 // ========================================
-// CARGAR PICTOGRAMAS DESDE JSON
+// CARGAR PICTOGRAMAS
 // ========================================
 
 async function cargarPictogramas() {
 
     try {
 
-        console.log("Cargando pictogramas desde JSON...");
+        console.log(
+            "Cargando pictogramas desde JSON..."
+        );
+
 
         const respuesta =
-            await fetch("datos/pictogramas.json");
+            await fetch(
+                "datos/pictogramas.json"
+            );
+
 
         if (!respuesta.ok) {
 
@@ -71,8 +120,10 @@ async function cargarPictogramas() {
 
         }
 
+
         const todosLosPictogramas =
             await respuesta.json();
+
 
         console.log(
             "Todos los pictogramas:",
@@ -90,7 +141,9 @@ async function cargarPictogramas() {
 
                     return String(
                         pictograma.id_categoria
-                    ) === String(categoria);
+                    ) === String(
+                        categoria
+                    );
 
                 }
             );
@@ -103,10 +156,12 @@ async function cargarPictogramas() {
 
 
         // ========================================
-        // COMPROBAR SI HAY PICTOGRAMAS
+        // COMPROBAR
         // ========================================
 
-        if (pictogramas.length === 0) {
+        if (
+            pictogramas.length === 0
+        ) {
 
             contenedor.innerHTML =
                 "<p>No hay pictogramas en esta categoría.</p>";
@@ -124,12 +179,15 @@ async function cargarPictogramas() {
 
         actualizarMensaje();
 
-    } catch (error) {
+    }
+
+    catch (error) {
 
         console.error(
             "Error al cargar pictogramas:",
             error
         );
+
 
         contenedor.innerHTML =
             "<p>No se pudieron cargar los pictogramas.</p>";
@@ -137,11 +195,6 @@ async function cargarPictogramas() {
     }
 
 }
-
-
-// Ejecutar la carga
-cargarPictogramas();
-
 
 
 // ========================================
@@ -152,13 +205,16 @@ function mostrarPictogramas() {
 
     contenedor.innerHTML = "";
 
+
     const inicio =
         paginaActual *
         pictogramasPorPagina;
 
+
     const fin =
         inicio +
         pictogramasPorPagina;
+
 
     const pagina =
         pictogramas.slice(
@@ -167,81 +223,125 @@ function mostrarPictogramas() {
         );
 
 
-    pagina.forEach(function(pictograma) {
+    // ========================================
+    // CREAR PICTOGRAMAS
+    // ========================================
 
-        const tarjeta =
-            document.createElement("button");
+    pagina.forEach(
+        function(pictograma) {
 
-        tarjeta.classList.add(
-            "tarjeta",
-            "tarjeta-pictograma"
-        );
-
-        tarjeta.innerHTML = `
-            <img src="imagenes/${pictograma.imagen}">
-            <span>${pictograma.nombre}</span>
-        `;
-
-
-        tarjeta.onclick =
-            function() {
-
-                /*
-                Si el barrido está activo,
-                el clic físico no selecciona
-                directamente la tarjeta.
-
-                La selección la controla
-                el sistema de pulsadores.
-                */
-
-                if (barridoActivo) {
-
-                    return;
-
-                }
-
-                seleccionarPictograma(
-                    pictograma
+            const tarjeta =
+                document.createElement(
+                    "button"
                 );
 
-            };
+
+            tarjeta.classList.add(
+                "tarjeta",
+                "tarjeta-pictograma"
+            );
 
 
-        contenedor.appendChild(
-            tarjeta
+            tarjeta.innerHTML = `
+                <img
+                    src="imagenes/${pictograma.imagen}"
+                    alt="${pictograma.nombre}"
+                >
+
+                <span>
+                    ${pictograma.nombre}
+                </span>
+            `;
+
+
+            tarjeta.onclick =
+                function() {
+
+                    if (
+                        barridoActivo
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    seleccionarPictograma(
+                        pictograma
+                    );
+
+                };
+
+
+            contenedor.appendChild(
+                tarjeta
+            );
+
+        }
+    );
+
+
+    // ========================================
+    // ACTUALIZAR NÚMERO DE PÁGINA
+    // ========================================
+
+    const numeroPagina =
+        document.getElementById(
+            "numero-pagina"
         );
 
-    });
+
+    if (numeroPagina) {
+
+        const totalPaginas =
+            Math.ceil(
+                pictogramas.length /
+                pictogramasPorPagina
+            );
 
 
-    document.getElementById(
-        "numero-pagina"
-    ).textContent =
-        "Página "
-        + (paginaActual + 1);
+        numeroPagina.textContent =
+            "Página " +
+            (paginaActual + 1) +
+            " de " +
+            totalPaginas;
+
+    }
 
 
-    document.getElementById(
-        "anterior"
-    ).disabled =
-        paginaActual === 0;
+    // ========================================
+    // ESTADO DE ANTERIOR
+    // ========================================
+
+    if (botonAnterior) {
+
+        botonAnterior.disabled =
+            paginaActual === 0;
+
+    }
 
 
-    document.getElementById(
-        "siguiente"
-    ).disabled =
-        fin >= pictogramas.length;
+    // ========================================
+    // ESTADO DE SIGUIENTE
+    // ========================================
+
+    if (botonSiguiente) {
+
+        botonSiguiente.disabled =
+            fin >= pictogramas.length;
+
+    }
 
 
-    /*
-    Si el barrido está funcionando,
-    volvemos a marcar el elemento actual.
-    */
+    // ========================================
+    // REINICIAR BARRIDO
+    // ========================================
 
     if (barridoActivo) {
 
-        mostrarElementoBarrido();
+        indiceBarrido = 0;
+
+        marcarElementoBarrido();
 
     }
 
@@ -249,12 +349,45 @@ function mostrarPictogramas() {
 
 
 // ========================================
-// CAMBIAR DE PÁGINA NORMALMENTE
+// CAMBIAR DE PÁGINA
 // ========================================
 
-function cambiarPagina(direccion) {
+function cambiarPagina(
+    direccion
+) {
 
-    paginaActual += direccion;
+    const totalPaginas =
+        Math.ceil(
+            pictogramas.length /
+            pictogramasPorPagina
+        );
+
+
+    const nuevaPagina =
+        paginaActual +
+        direccion;
+
+
+    // No permitir salir de los límites
+
+    if (
+        nuevaPagina < 0 ||
+        nuevaPagina >= totalPaginas
+    ) {
+
+        return;
+
+    }
+
+
+    paginaActual =
+        nuevaPagina;
+
+
+    // Reiniciar posición del barrido
+
+    indiceBarrido = 0;
+
 
     mostrarPictogramas();
 
@@ -262,7 +395,39 @@ function cambiarPagina(direccion) {
 
 
 // ========================================
-// AGREGAR PICTOGRAMA AL MENSAJE
+// BOTÓN ANTERIOR
+// ========================================
+
+if (botonAnterior) {
+
+    botonAnterior.onclick =
+        function() {
+
+            cambiarPagina(-1);
+
+        };
+
+}
+
+
+// ========================================
+// BOTÓN SIGUIENTE
+// ========================================
+
+if (botonSiguiente) {
+
+    botonSiguiente.onclick =
+        function() {
+
+            cambiarPagina(1);
+
+        };
+
+}
+
+
+// ========================================
+// SELECCIONAR PICTOGRAMA
 // ========================================
 
 function seleccionarPictograma(
@@ -288,34 +453,26 @@ function seleccionarPictograma(
 
 
 // ========================================
-// BORRAR MENSAJE
-// ========================================
-
-function limpiarMensaje() {
-
-    seleccionados = [];
-
-    localStorage.removeItem(
-        "mensajeSeleccionado"
-    );
-
-    actualizarMensaje();
-
-}
-
-
-// ========================================
-// MOSTRAR MENSAJE
+// ACTUALIZAR MENSAJE
 // ========================================
 
 function actualizarMensaje() {
+
+    if (
+        !mensaje
+    ) {
+
+        return;
+
+    }
+
 
     if (
         seleccionados.length === 0
     ) {
 
         mensaje.textContent =
-            "Todavía no seleccionaste pictogramas.";
+            "Todavía no seleccionaste ningún pictograma.";
 
         return;
 
@@ -323,55 +480,127 @@ function actualizarMensaje() {
 
 
     mensaje.textContent =
-        seleccionados
-            .map(function(p) {
+        seleccionados.map(
+            function(pictograma) {
 
-                return p.nombre;
+                if (
+                    pictograma.palabra
+                ) {
 
-            })
-            .join(" + ");
+                    return pictograma.palabra;
+
+                }
+
+
+                return pictograma.nombre;
+
+            }
+        ).join(" ");
 
 }
 
 
 // ========================================
-// CONTINUAR A REPRODUCCIÓN
+// BORRAR ÚLTIMO
 // ========================================
 
-document.getElementById(
-    "continuar"
-).onclick =
-    function() {
+if (botonBorrar) {
 
-        if (
-            seleccionados.length === 0
-        ) {
+    botonBorrar.onclick =
+        function() {
 
-            alert(
-                "Primero seleccioná un pictograma."
+            if (
+                barridoActivo
+            ) {
+
+                return;
+
+            }
+
+
+            borrarUltimo();
+
+        };
+
+}
+
+
+function borrarUltimo() {
+
+    if (
+        seleccionados.length === 0
+    ) {
+
+        return;
+
+    }
+
+
+    seleccionados.pop();
+
+
+    localStorage.setItem(
+        "mensajeSeleccionado",
+        JSON.stringify(
+            seleccionados
+        )
+    );
+
+
+    actualizarMensaje();
+
+}
+
+
+// ========================================
+// CONTINUAR
+// ========================================
+
+if (botonContinuar) {
+
+    botonContinuar.onclick =
+        function() {
+
+            if (
+                barridoActivo
+            ) {
+
+                return;
+
+            }
+
+
+            if (
+                seleccionados.length === 0
+            ) {
+
+                alert(
+                    "Seleccioná al menos un pictograma."
+                );
+
+                return;
+
+            }
+
+
+            localStorage.setItem(
+                "mensajeSeleccionado",
+                JSON.stringify(
+                    seleccionados
+                )
             );
 
-            return;
 
-        }
+            window.location.href =
+                "reproduccion.html";
 
+        };
 
-        localStorage.setItem(
-            "mensajeSeleccionado",
-            JSON.stringify(
-                seleccionados
-            )
-        );
-
-
-        location.href =
-            "reproduccion.html";
-
-    };
+}
 
 
 // ========================================
-// OBTENER ELEMENTOS DEL BARRIDO
+// BARRIDO
 // ========================================
 
 function obtenerElementosBarrido() {
@@ -379,9 +608,9 @@ function obtenerElementosBarrido() {
     const elementos = [];
 
 
-    // ----------------------------
+    // ----------------------------------------
     // PICTOGRAMAS
-    // ----------------------------
+    // ----------------------------------------
 
     const tarjetas =
         document.querySelectorAll(
@@ -389,113 +618,71 @@ function obtenerElementosBarrido() {
         );
 
 
-    tarjetas.forEach(function(tarjeta) {
+    tarjetas.forEach(
+        function(tarjeta) {
 
-        elementos.push({
+            elementos.push(
+                tarjeta
+            );
 
-            tipo: "pictograma",
-
-            elemento: tarjeta
-
-        });
-
-    });
+        }
+    );
 
 
-    // ----------------------------
+    // ----------------------------------------
     // ANTERIOR
-    // ----------------------------
-
-    const anterior =
-        document.getElementById(
-            "anterior"
-        );
-
+    // ----------------------------------------
 
     if (
-        anterior &&
-        !anterior.disabled
+        botonAnterior &&
+        !botonAnterior.disabled
     ) {
 
-        elementos.push({
-
-            tipo: "anterior",
-
-            elemento: anterior
-
-        });
+        elementos.push(
+            botonAnterior
+        );
 
     }
 
 
-    // ----------------------------
+    // ----------------------------------------
     // SIGUIENTE
-    // ----------------------------
-
-    const siguiente =
-        document.getElementById(
-            "siguiente"
-        );
-
+    // ----------------------------------------
 
     if (
-        siguiente &&
-        !siguiente.disabled
+        botonSiguiente &&
+        !botonSiguiente.disabled
     ) {
 
-        elementos.push({
-
-            tipo: "siguiente",
-
-            elemento: siguiente
-
-        });
+        elementos.push(
+            botonSiguiente
+        );
 
     }
 
 
-    // ----------------------------
+    // ----------------------------------------
     // BORRAR
-    // ----------------------------
+    // ----------------------------------------
 
-    const borrar =
-        document.querySelector(
-            ".boton-borrar"
+    if (botonBorrar) {
+
+        elementos.push(
+            botonBorrar
         );
-
-
-    if (borrar) {
-
-        elementos.push({
-
-            tipo: "borrar",
-
-            elemento: borrar
-
-        });
 
     }
 
 
-    // ----------------------------
+    // ----------------------------------------
     // CONTINUAR
-    // ----------------------------
+    // ----------------------------------------
 
-    const continuar =
-        document.getElementById(
-            "continuar"
+    if (botonContinuar) {
+
+        elementos.push(
+            botonContinuar
         );
-
-
-    if (continuar) {
-
-        elementos.push({
-
-            tipo: "continuar",
-
-            elemento: continuar
-
-        });
 
     }
 
@@ -506,35 +693,10 @@ function obtenerElementosBarrido() {
 
 
 // ========================================
-// QUITAR RESALTADO
+// MARCAR ELEMENTO
 // ========================================
 
-function quitarSeleccionBarrido() {
-
-    const elementos =
-        document.querySelectorAll(
-            ".elemento-barrido"
-        );
-
-
-    elementos.forEach(
-        function(elemento) {
-
-            elemento.classList.remove(
-                "elemento-barrido"
-            );
-
-        }
-    );
-
-}
-
-
-// ========================================
-// MOSTRAR ELEMENTO ACTUAL
-// ========================================
-
-function mostrarElementoBarrido() {
+function marcarElementoBarrido() {
 
     const elementos =
         obtenerElementosBarrido();
@@ -549,7 +711,7 @@ function mostrarElementoBarrido() {
     }
 
 
-    // Evitar superar la cantidad de elementos
+    // Evitar índice fuera de rango
 
     if (
         indiceBarrido >=
@@ -561,42 +723,35 @@ function mostrarElementoBarrido() {
     }
 
 
-    if (
-        indiceBarrido < 0
-    ) {
+    // Quitar marca anterior
 
-        indiceBarrido = 0;
+    elementos.forEach(
+        function(elemento) {
 
-    }
+            elemento.classList.remove(
+                "elemento-barrido"
+            );
 
-
-    quitarSeleccionBarrido();
-
-
-    const elementoActual =
-        elementos[
-            indiceBarrido
-        ];
+        }
+    );
 
 
-    if (
-        elementoActual
-    ) {
+    // Marcar actual
 
-        elementoActual.elemento.classList.add(
-            "elemento-barrido"
-        );
-
-    }
+    elementos[
+        indiceBarrido
+    ].classList.add(
+        "elemento-barrido"
+    );
 
 }
 
 
 // ========================================
-// SIGUIENTE ELEMENTO
+// AVANZAR BARRIDO
 // ========================================
 
-function siguienteElementoBarrido() {
+function avanzarBarrido() {
 
     const elementos =
         obtenerElementosBarrido();
@@ -624,7 +779,7 @@ function siguienteElementoBarrido() {
     }
 
 
-    mostrarElementoBarrido();
+    marcarElementoBarrido();
 
 }
 
@@ -635,17 +790,9 @@ function siguienteElementoBarrido() {
 
 function iniciarBarrido() {
 
-    const elementos =
-        obtenerElementosBarrido();
-
-
     if (
-        elementos.length === 0
+        barridoActivo
     ) {
-
-        alert(
-            "No hay elementos para recorrer."
-        );
 
         return;
 
@@ -659,57 +806,29 @@ function iniciarBarrido() {
     indiceBarrido = 0;
 
 
-    botonBarrido.textContent =
-        "🟢 BARRIDO ACTIVADO";
+    if (botonBarrido) {
 
-
-    botonPausarBarrido.textContent =
-        "⏸️ PAUSAR";
-
-
-    mostrarElementoBarrido();
-
-
-    iniciarTemporizador();
-
-}
-
-
-// ========================================
-// TEMPORIZADOR
-// ========================================
-
-function iniciarTemporizador() {
-
-    if (
-        intervaloBarrido !== null
-    ) {
-
-        clearInterval(
-            intervaloBarrido
-        );
+        botonBarrido.textContent =
+            "⏹️ DETENER BARRIDO";
 
     }
 
 
-    intervaloBarrido =
-        setInterval(
-            function() {
+    if (botonPausarBarrido) {
 
-                if (
-                    barridoActivo &&
-                    !barridoPausado
-                ) {
+        botonPausarBarrido.disabled =
+            false;
 
-                    siguienteElementoBarrido();
+        botonPausarBarrido.textContent =
+            "⏸️ PAUSAR";
 
-                }
+    }
 
-            },
-            Number(
-                velocidadBarrido.value
-            )
-        );
+
+    marcarElementoBarrido();
+
+
+    iniciarTemporizadorBarrido();
 
 }
 
@@ -725,9 +844,7 @@ function detenerBarrido() {
     barridoPausado = false;
 
 
-    if (
-        intervaloBarrido !== null
-    ) {
+    if (intervaloBarrido) {
 
         clearInterval(
             intervaloBarrido
@@ -738,46 +855,33 @@ function detenerBarrido() {
     }
 
 
-    quitarSeleccionBarrido();
+    document
+        .querySelectorAll(
+            ".elemento-barrido"
+        )
+        .forEach(
+            function(elemento) {
+
+                elemento.classList.remove(
+                    "elemento-barrido"
+                );
+
+            }
+        );
 
 
-    botonBarrido.textContent =
-        "🔘 ACTIVAR BARRIDO";
+    if (botonBarrido) {
 
-
-    botonPausarBarrido.textContent =
-        "⏸️ PAUSAR";
-
-}
-
-
-// ========================================
-// PAUSAR / CONTINUAR
-// ========================================
-
-function pausarBarrido() {
-
-    if (
-        !barridoActivo
-    ) {
-
-        return;
+        botonBarrido.textContent =
+            "▶️ INICIAR BARRIDO";
 
     }
 
 
-    barridoPausado =
-        !barridoPausado;
+    if (botonPausarBarrido) {
 
-
-    if (
-        barridoPausado
-    ) {
-
-        botonPausarBarrido.textContent =
-            "▶️ CONTINUAR";
-
-    } else {
+        botonPausarBarrido.disabled =
+            true;
 
         botonPausarBarrido.textContent =
             "⏸️ PAUSAR";
@@ -788,12 +892,62 @@ function pausarBarrido() {
 
 
 // ========================================
-// BOTÓN ACTIVAR BARRIDO
+// TEMPORIZADOR
 // ========================================
 
-if (
-    botonBarrido
-) {
+function iniciarTemporizadorBarrido() {
+
+    if (
+        intervaloBarrido
+    ) {
+
+        clearInterval(
+            intervaloBarrido
+        );
+
+    }
+
+
+    let segundos = 1;
+
+
+    if (
+        velocidadBarrido
+    ) {
+
+        segundos =
+            parseFloat(
+                velocidadBarrido.value
+            ) || 1;
+
+    }
+
+
+    intervaloBarrido =
+        setInterval(
+            function() {
+
+                if (
+                    barridoActivo &&
+                    !barridoPausado
+                ) {
+
+                    avanzarBarrido();
+
+                }
+
+            },
+            segundos * 1000
+        );
+
+}
+
+
+// ========================================
+// BOTÓN DE BARRIDO
+// ========================================
+
+if (botonBarrido) {
 
     botonBarrido.onclick =
         function() {
@@ -816,39 +970,38 @@ if (
 
 
 // ========================================
-// BOTÓN PAUSAR
+// PAUSAR BARRIDO
 // ========================================
 
-if (
-    botonPausarBarrido
-) {
+if (botonPausarBarrido) {
 
     botonPausarBarrido.onclick =
         function() {
 
-            pausarBarrido();
-
-        };
-
-}
-
-
-// ========================================
-// CAMBIAR VELOCIDAD
-// ========================================
-
-if (
-    velocidadBarrido
-) {
-
-    velocidadBarrido.onchange =
-        function() {
-
             if (
-                barridoActivo
+                !barridoActivo
             ) {
 
-                iniciarTemporizador();
+                return;
+
+            }
+
+
+            barridoPausado =
+                !barridoPausado;
+
+
+            if (
+                barridoPausado
+            ) {
+
+                botonPausarBarrido.textContent =
+                    "▶️ CONTINUAR";
+
+            } else {
+
+                botonPausarBarrido.textContent =
+                    "⏸️ PAUSAR";
 
             }
 
@@ -858,8 +1011,30 @@ if (
 
 
 // ========================================
-// PULSADOR 1
+// CAMBIO DE VELOCIDAD
+// ========================================
+
+if (velocidadBarrido) {
+
+    velocidadBarrido.onchange =
+        function() {
+
+            if (
+                barridoActivo
+            ) {
+
+                iniciarTemporizadorBarrido();
+
+            }
+
+        };
+
+}
+
+
+// ========================================
 // CLIC IZQUIERDO
+// PULSADOR 1
 // ========================================
 
 document.addEventListener(
@@ -867,7 +1042,8 @@ document.addEventListener(
     function(evento) {
 
         if (
-            !barridoActivo
+            !barridoActivo ||
+            barridoPausado
         ) {
 
             return;
@@ -877,15 +1053,6 @@ document.addEventListener(
 
         const elementos =
             obtenerElementosBarrido();
-
-
-        if (
-            elementos.length === 0
-        ) {
-
-            return;
-
-        }
 
 
         const elementoActual =
@@ -903,119 +1070,117 @@ document.addEventListener(
         }
 
 
-        /*
-        Evitamos que el clic del mouse
-        ejecute acciones inesperadas.
-        */
+        // Evitar que un clic
+        // seleccione otra cosa
 
         evento.preventDefault();
 
 
-        // ----------------------------
+        evento.stopPropagation();
+
+
+        // ----------------------------------------
         // PICTOGRAMA
-        // ----------------------------
+        // ----------------------------------------
 
         if (
-            elementoActual.tipo ===
-            "pictograma"
+            elementoActual.classList.contains(
+                "tarjeta-pictograma"
+            )
         ) {
 
-            const tarjetas =
-                document.querySelectorAll(
-                    ".tarjeta-pictograma"
-                );
-
-
-            const posicion =
+            const indice =
                 Array.from(
-                    tarjetas
+                    document.querySelectorAll(
+                        ".tarjeta-pictograma"
+                    )
                 ).indexOf(
-                    elementoActual.elemento
+                    elementoActual
                 );
+
+
+            const inicio =
+                paginaActual *
+                pictogramasPorPagina;
+
+
+            const pictograma =
+                pictogramas[
+                    inicio + indice
+                ];
 
 
             if (
-                posicion !== -1
+                pictograma
             ) {
 
-                const posicionReal =
-                    (
-                        paginaActual *
-                        pictogramasPorPagina
-                    ) +
-                    posicion;
-
-
-                const pictograma =
-                    pictogramas[
-                        posicionReal
-                    ];
-
-
-                if (
+                seleccionarPictograma(
                     pictograma
-                ) {
-
-                    seleccionarPictograma(
-                        pictograma
-                    );
-
-                }
+                );
 
             }
+
+
+            return;
 
         }
 
 
-        // ----------------------------
+        // ----------------------------------------
         // ANTERIOR
-        // ----------------------------
+        // ----------------------------------------
 
-        else if (
-            elementoActual.tipo ===
-            "anterior"
+        if (
+            elementoActual ===
+            botonAnterior
         ) {
 
             cambiarPagina(-1);
 
+            return;
+
         }
 
 
-        // ----------------------------
+        // ----------------------------------------
         // SIGUIENTE
-        // ----------------------------
+        // ----------------------------------------
 
-        else if (
-            elementoActual.tipo ===
-            "siguiente"
+        if (
+            elementoActual ===
+            botonSiguiente
         ) {
 
             cambiarPagina(1);
 
+            return;
+
         }
 
 
-        // ----------------------------
+        // ----------------------------------------
         // BORRAR
-        // ----------------------------
+        // ----------------------------------------
 
-        else if (
-            elementoActual.tipo ===
-            "borrar"
+        if (
+            elementoActual ===
+            botonBorrar
         ) {
 
-            limpiarMensaje();
+            borrarUltimo();
+
+            return;
 
         }
 
 
-        // ----------------------------
+        // ----------------------------------------
         // CONTINUAR
-        // ----------------------------
+        // ----------------------------------------
 
-        else if (
-            elementoActual.tipo ===
-            "continuar"
+        if (
+            elementoActual ===
+            botonContinuar
         ) {
 
             if (
@@ -1023,7 +1188,7 @@ document.addEventListener(
             ) {
 
                 alert(
-                    "Primero seleccioná un pictograma."
+                    "Seleccioná al menos un pictograma."
                 );
 
                 return;
@@ -1039,19 +1204,19 @@ document.addEventListener(
             );
 
 
-            location.href =
+            window.location.href =
                 "reproduccion.html";
 
         }
 
-    }
+    },
+    true
 );
 
 
 // ========================================
-// PULSADOR 2
 // CLIC DERECHO
-// AVANZAR
+// PULSADOR 2
 // ========================================
 
 document.addEventListener(
@@ -1059,7 +1224,8 @@ document.addEventListener(
     function(evento) {
 
         if (
-            !barridoActivo
+            !barridoActivo ||
+            barridoPausado
         ) {
 
             return;
@@ -1069,8 +1235,18 @@ document.addEventListener(
 
         evento.preventDefault();
 
+        evento.stopPropagation();
 
-        siguienteElementoBarrido();
 
-    }
+        avanzarBarrido();
+
+    },
+    true
 );
+
+
+// ========================================
+// INICIAR CARGA
+// ========================================
+
+cargarPictogramas();
