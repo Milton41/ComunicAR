@@ -50,11 +50,6 @@ const velocidadBarrido =
     );
 
 
-
-// ========================================
-// CARGAR PICTOGRAMAS DESDE SQLITE
-// ========================================
-
 // ========================================
 // CARGAR PICTOGRAMAS DESDE JSON
 // ========================================
@@ -65,23 +60,51 @@ async function cargarPictogramas() {
 
         console.log("Cargando pictogramas desde JSON...");
 
-        const respuesta = await fetch("datos/pictogramas.json");
+        const respuesta =
+            await fetch("datos/pictogramas.json");
 
         if (!respuesta.ok) {
-            throw new Error("No se pudo cargar pictogramas.json");
+
+            throw new Error(
+                "No se pudo cargar pictogramas.json"
+            );
+
         }
 
-        const todosLosPictogramas = await respuesta.json();
+        const todosLosPictogramas =
+            await respuesta.json();
 
-        // Filtrar solamente los pictogramas
-        // de la categoría seleccionada
-        pictogramas = todosLosPictogramas.filter(function(pictograma) {
+        console.log(
+            "Todos los pictogramas:",
+            todosLosPictogramas
+        );
 
-            return String(pictograma.id_categoria) === String(categoria);
 
-        });
+        // ========================================
+        // FILTRAR POR CATEGORÍA
+        // ========================================
 
-        console.log("Pictogramas de la categoría:", pictogramas);
+        pictogramas =
+            todosLosPictogramas.filter(
+                function(pictograma) {
+
+                    return String(
+                        pictograma.id_categoria
+                    ) === String(categoria);
+
+                }
+            );
+
+
+        console.log(
+            "Pictogramas de la categoría:",
+            pictogramas
+        );
+
+
+        // ========================================
+        // COMPROBAR SI HAY PICTOGRAMAS
+        // ========================================
 
         if (pictogramas.length === 0) {
 
@@ -89,14 +112,24 @@ async function cargarPictogramas() {
                 "<p>No hay pictogramas en esta categoría.</p>";
 
             return;
+
         }
 
+
+        // ========================================
+        // MOSTRAR
+        // ========================================
+
         mostrarPictogramas();
+
         actualizarMensaje();
 
     } catch (error) {
 
-        console.error("Error al cargar pictogramas:", error);
+        console.error(
+            "Error al cargar pictogramas:",
+            error
+        );
 
         contenedor.innerHTML =
             "<p>No se pudieron cargar los pictogramas.</p>";
@@ -105,7 +138,10 @@ async function cargarPictogramas() {
 
 }
 
+
+// Ejecutar la carga
 cargarPictogramas();
+
 
 
 // ========================================
