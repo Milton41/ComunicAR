@@ -1557,3 +1557,29 @@ main > button:not(.boton-comenzar) {
 
     object-fit: cover;
 }
+
+.acciones-historial {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.boton-reproducir,
+.boton-borrar {
+    border: 3px solid #333;
+    background-color: white;
+    border-radius: 12px;
+    width: 55px;
+    height: 55px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.boton-reproducir:hover,
+.boton-borrar:hover {
+    transform: scale(1.08);
+}
+
+.boton-borrar {
+    background-color: #ffdede;
+}
