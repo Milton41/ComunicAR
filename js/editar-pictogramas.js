@@ -1,4 +1,3 @@
-```javascript
 const contenedor = document.getElementById(
     "contenedor-categorias-edicion"
 );
@@ -98,4 +97,3 @@ fetch("datos/categorias.json")
         `;
 
     });
-```
