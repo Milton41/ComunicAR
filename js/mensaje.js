@@ -87,7 +87,7 @@ const botonBorrar =
     );
 
 botonBorrar.onclick = function() {
-    limpiarMensaje();
+    borrarUltimo();
 };
 
 const botonContinuar =
