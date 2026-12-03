@@ -501,23 +501,14 @@ function actualizarMensaje() {
 
     mensaje.textContent =
         seleccionados.map(
-            function(pictograma) {
+    function(pictograma) {
 
-                if (
-                    pictograma.palabra
-                ) {
+        return pictograma.texto_voz ||
+               pictograma.palabra ||
+               pictograma.nombre;
 
-                    return pictograma.palabra;
-
-                }
-
-
-                return pictograma.nombre;
-
-            }
-        ).join(" ");
-
-}
+    }
+).join(" ");
 
 
 // ========================================
