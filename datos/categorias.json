@@ -1,0 +1,32 @@
+[
+    {
+        "id_categoria": 1,
+        "nombre": "Necesidades",
+        "imagen": "necesidades.png"
+    },
+    {
+        "id_categoria": 2,
+        "nombre": "Comida",
+        "imagen": "comida.png"
+    },
+    {
+        "id_categoria": 3,
+        "nombre": "Emociones",
+        "imagen": "emociones.png"
+    },
+    {
+        "id_categoria": 4,
+        "nombre": "Escuela",
+        "imagen": "escuela.png"
+    },
+    {
+        "id_categoria": 5,
+        "nombre": "Salud",
+        "imagen": "salud.png"
+    },
+    {
+        "id_categoria": 6,
+        "nombre": "Comunicación",
+        "imagen": "comunicacion.png"
+    }
+]
