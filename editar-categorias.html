@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ComuniCAR - Editar categorías</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <button onclick="location.href='configuracion.html'">
+            ←
+        </button>
+
+        <h1>Editar categorías</h1>
+    </header>
+
+    <main>
+
+        <h2>Administrar categorías</h2>
+
+        <div id="contenedor-categorias"></div>
+
+        <hr>
+
+        <h2 id="titulo-formulario">Nueva categoría</h2>
+
+        <form id="formulario-categoria">
+
+            <input
+                type="hidden"
+                id="id-categoria"
+            >
+
+            <label for="nombre-categoria">
+                Nombre de la categoría
+            </label>
+
+            <input
+                type="text"
+                id="nombre-categoria"
+                placeholder="Ejemplo: Deportes"
+                required
+            >
+
+            <label for="imagen-categoria">
+                Nombre del archivo de imagen
+            </label>
+
+            <input
+                type="text"
+                id="imagen-categoria"
+                placeholder="Ejemplo: deportes.png"
+                required
+            >
+
+            <button type="submit">
+                Guardar categoría
+            </button>
+
+            <button
+                type="button"
+                id="cancelar-edicion"
+                hidden
+            >
+                Cancelar edición
+            </button>
+
+        </form>
+
+    </main>
+
+    <script src="js/editar-categorias.js"></script>
+
+</body>
+</html>
