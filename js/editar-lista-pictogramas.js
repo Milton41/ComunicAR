@@ -1,131 +1,96 @@
-const contenedor = document.getElementById(
-    "contenedor-pictogramas-edicion"
-);
+(function() {
 
-const parametros =
-    new URLSearchParams(
-        window.location.search
+    const contenedor = document.getElementById(
+        "contenedor-pictogramas-edicion"
     );
 
-const categoria =
-    parametros.get("categoria");
+    const parametros =
+        new URLSearchParams(window.location.search);
+
+    const categoria =
+        parametros.get("categoria");
 
 
-// ========================================
-// CARGAR PICTOGRAMAS
-// ========================================
+    async function cargarLista() {
 
-async function cargarLista() {
+        try {
 
-    try {
-
-        let pictogramas = [];
-
-
-        // ========================================
-        // BUSCAR PERSONALIZADOS
-        // ========================================
-
-        const personalizados =
-            localStorage.getItem(
-                "pictogramasPersonalizados"
+            // Cargar los 42 pictogramas originales
+            const respuesta = await fetch(
+                "datos/pictogramas.json"
             );
 
-
-        if (personalizados) {
-
-            try {
-
-                pictogramas =
-                    JSON.parse(
-                        personalizados
-                    );
-
-            } catch (error) {
-
-                console.error(
-                    "Error en localStorage:",
-                    error
-                );
-            }
-        }
-
-
-        // ========================================
-        // SI NO HAY PERSONALIZADOS,
-        // USAR JSON ORIGINAL
-        // ========================================
-
-        if (
-            !Array.isArray(pictogramas) ||
-            pictogramas.length === 0
-        ) {
-
-            const respuesta =
-                await fetch(
-                    "datos/pictogramas.json"
-                );
-
             if (!respuesta.ok) {
-
                 throw new Error(
                     "No se pudo cargar pictogramas.json"
                 );
             }
 
-            pictogramas =
-                await respuesta.json();
-        }
+            let pictogramas = await respuesta.json();
 
 
-        console.log(
-            "Pictogramas disponibles:",
-            pictogramas
-        );
+            // Buscar los cambios guardados
+            const personalizados = localStorage.getItem(
+                "pictogramasPersonalizados"
+            );
 
+            if (personalizados) {
 
-        // ========================================
-        // FILTRAR CATEGORÍA
-        // ========================================
+                const listaPersonalizada =
+                    JSON.parse(personalizados);
 
-        const pictogramasCategoria =
-            pictogramas.filter(
-                function(pictograma) {
+                // Reemplazar solamente los pictogramas modificados
+                listaPersonalizada.forEach(function(modificado) {
 
-                    return String(
-                        pictograma.id_categoria
-                    ) === String(
-                        categoria
+                    const indice = pictogramas.findIndex(
+                        function(original) {
+                            return String(
+                                original.id_pictograma
+                            ) === String(
+                                modificado.id_pictograma
+                            );
+                        }
                     );
 
-                }
+                    if (indice !== -1) {
+                        pictogramas[indice] = modificado;
+                    }
+
+                });
+            }
+
+
+            console.log(
+                "Pictogramas cargados:",
+                pictogramas.length
             );
 
 
-        contenedor.innerHTML = "";
+            // Filtrar por categoría
+            const pictogramasCategoria =
+                pictogramas.filter(function(pictograma) {
+
+                    return String(
+                        pictograma.id_categoria
+                    ) === String(categoria);
+
+                });
 
 
-        if (
-            pictogramasCategoria.length === 0
-        ) {
-
-            contenedor.innerHTML = `
-                <p>
-                    No hay pictogramas
-                    en esta categoría.
-                </p>
-            `;
-
-            return;
-        }
+            contenedor.innerHTML = "";
 
 
-        // ========================================
-        // MOSTRAR PICTOGRAMAS
-        // ========================================
+            if (pictogramasCategoria.length === 0) {
 
-        pictogramasCategoria.forEach(
-            function(pictograma) {
+                contenedor.innerHTML =
+                    "<p>No hay pictogramas en esta categoría.</p>";
+
+                return;
+            }
+
+
+            // Mostrar pictogramas
+            pictogramasCategoria.forEach(function(pictograma) {
 
                 const tarjeta =
                     document.createElement("div");
@@ -134,7 +99,6 @@ async function cargarLista() {
                     "tarjeta",
                     "tarjeta-edicion"
                 );
-
 
                 tarjeta.innerHTML = `
                     <img
@@ -146,8 +110,7 @@ async function cargarLista() {
                     </span>
 
                     <small>
-                        Palabra:
-                        ${pictograma.texto_voz}
+                        Palabra: ${pictograma.texto_voz}
                     </small>
 
                     <button
@@ -163,41 +126,35 @@ async function cargarLista() {
                         ".boton-editar-pictograma"
                     );
 
-
                 botonEditar.addEventListener(
                     "click",
                     function() {
 
                         window.location.href =
-                            "editar-pictograma.html?id="
-                            + pictograma.id_pictograma;
+                            "editar-pictograma.html?id=" +
+                            pictograma.id_pictograma;
 
                     }
                 );
 
 
-                contenedor.appendChild(
-                    tarjeta
-                );
+                contenedor.appendChild(tarjeta);
 
-            }
-        );
+            });
 
-    } catch (error) {
+        } catch (error) {
 
-        console.error(
-            "ERROR:",
-            error
-        );
+            console.error(
+                "Error al cargar pictogramas:",
+                error
+            );
 
-        contenedor.innerHTML = `
-            <p>
-                No se pudieron cargar
-                los pictogramas.
-            </p>
-        `;
+            contenedor.innerHTML =
+                "<p>No se pudieron cargar los pictogramas.</p>";
+        }
     }
-}
 
 
-cargarLista();
+    cargarLista();
+
+})();
