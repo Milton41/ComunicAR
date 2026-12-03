@@ -84,31 +84,25 @@ if (seleccionados.length > 0) {
 function reproducirMensaje() {
 
     if (!texto) {
-
-        alert(
-            "No hay ningún mensaje para reproducir."
-        );
-
+        alert("No hay ningún mensaje para reproducir.");
         return;
     }
 
-
+    // Detener cualquier reproducción anterior
     window.speechSynthesis.cancel();
 
+    // Comprobar qué texto se va a reproducir
+    console.log("TEXTO PARA LA VOZ:", texto);
 
-    const voz =
-        new SpeechSynthesisUtterance(texto);
+    const voz = new SpeechSynthesisUtterance();
 
-
+    voz.text = texto;
     voz.lang = "es-AR";
-
     voz.rate = 0.85;
-
     voz.volume = 1;
-
     voz.pitch = 1;
 
-
+    // Reproducir
     window.speechSynthesis.speak(voz);
 }
 
