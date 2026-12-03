@@ -1,0 +1,1559 @@
+/* =====================================================
+   COMUNICAR - ESTILOS MOBILE FIRST
+   ===================================================== */
+
+/* ---------- CONFIGURACIÓN GENERAL ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #FDECEC;
+    color: #222;
+}
+
+/* Evita que los botones tengan comportamientos raros
+   al tocar desde celular */
+button {
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- ENCABEZADO ---------- */
+
+.encabezado {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px;
+
+    background-color: white;
+    border-bottom: 2px solid #ddd;
+
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.encabezado button {
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    font-size: 30px;
+
+    border: 2px solid #222;
+    border-radius: 12px;
+
+    background-color: white;
+
+    cursor: pointer;
+}
+
+.encabezado h1 {
+    margin: 0;
+
+    font-size: 26px;
+}
+
+/* ---------- CONTENIDO GENERAL ---------- */
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    padding: 15px;
+}
+
+main h2 {
+    margin: 10px 0 15px;
+
+    font-size: 22px;
+    text-align: center;
+}
+
+/* ---------- PANTALLA DE INICIO ---------- */
+
+.pantalla-inicio {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 25px;
+}
+
+.pantalla-inicio h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.pantalla-inicio p {
+    font-size: 20px;
+    margin-bottom: 35px;
+}
+
+/* ---------- BOTONES PRINCIPALES ---------- */
+
+.boton-comenzar {
+    width: 100%;
+    max-width: 320px;
+
+    min-height: 75px;
+
+    padding: 15px;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    border: 2px solid #222;
+    border-radius: 18px;
+
+    background-color: white;
+
+    cursor: pointer;
+
+    transition: transform 0.15s,
+                background-color 0.15s;
+}
+
+.boton-comenzar:active {
+    transform: scale(0.97);
+}
+
+/* ---------- GRILLA ---------- */
+
+.grilla {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+
+    width: 100%;
+
+    margin: 0 auto;
+}
+
+/* ---------- TARJETAS DE CATEGORÍAS / PICTOGRAMAS ---------- */
+
+.tarjeta {
+    width: 100%;
+
+    min-height: 180px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    border: 3px solid #222;
+    border-radius: 18px;
+
+    background-color: white;
+
+    cursor: pointer;
+
+    transition: transform 0.15s,
+                background-color 0.15s;
+}
+
+.tarjeta:active {
+    transform: scale(0.96);
+}
+
+/* Imágenes */
+
+.tarjeta img {
+    width: 105px;
+    height: 105px;
+
+    object-fit: contain;
+}
+
+/* Texto */
+
+.tarjeta span {
+    font-size: 19px;
+    font-weight: bold;
+
+    text-align: center;
+}
+
+/* ---------- MENSAJE SELECCIONADO ---------- */
+
+#mensaje-seleccionado {
+    width: 100%;
+
+    min-height: 80px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: white;
+
+    border: 3px solid #333;
+    border-radius: 15px;
+
+    padding: 15px;
+    margin: 15px 0;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    text-align: center;
+}
+
+/* ---------- BOTÓN BORRAR MENSAJE ---------- */
+
+main > button:not(.boton-comenzar) {
+    min-height: 55px;
+
+    padding: 12px 18px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    border: 2px solid #222;
+    border-radius: 12px;
+
+    background-color: white;
+
+    cursor: pointer;
+}
+
+/* ---------- PAGINACIÓN ---------- */
+
+.navegacion-paginas {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 20px 0;
+}
+
+.navegacion-paginas button {
+    min-width: 110px;
+    min-height: 55px;
+
+    padding: 10px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    border: 2px solid #222;
+    border-radius: 12px;
+
+    background-color: white;
+
+    cursor: pointer;
+}
+
+.navegacion-paginas span {
+    font-size: 17px;
+    font-weight: bold;
+
+    text-align: center;
+}
+
+.navegacion-paginas button:disabled {
+    opacity: 0.4;
+
+    cursor: not-allowed;
+}
+
+/* ---------- BOTÓN CONTINUAR ---------- */
+
+#continuar {
+    display: block;
+
+    width: 100%;
+    max-width: 320px;
+
+    min-height: 75px;
+
+    margin: 25px auto;
+
+    font-size: 25px;
+}
+
+/* ---------- MENSAJE FINAL ---------- */
+
+#mensaje-final {
+    width: 100%;
+    max-width: 700px;
+
+    min-height: 100px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 20px auto;
+
+    padding: 25px;
+
+    background-color: white;
+
+    border: 3px solid #333;
+    border-radius: 20px;
+
+    font-size: 28px;
+    font-weight: bold;
+
+    text-align: center;
+}
+
+/* ---------- BOTONES DE REPRODUCCIÓN ---------- */
+
+#mensaje-final + button {
+    display: block;
+
+    margin: 15px auto;
+}
+
+/* ---------- HISTORIAL ---------- */
+
+#contenedor-historial {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 20px auto;
+}
+
+.tarjeta-historial {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    width: 100%;
+
+    padding: 18px;
+
+    margin-bottom: 15px;
+
+    background-color: white;
+
+    border: 3px solid #222;
+    border-radius: 18px;
+}
+
+.texto-historial {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.texto-historial strong {
+    font-size: 22px;
+
+    overflow-wrap: break-word;
+}
+
+.texto-historial span {
+    font-size: 16px;
+}
+
+.boton-reproducir {
+    width: 65px;
+    height: 65px;
+
+    flex-shrink: 0;
+
+    border: 2px solid #222;
+    border-radius: 15px;
+
+    background-color: white;
+
+    font-size: 32px;
+
+    cursor: pointer;
+}
+
+.historial-vacio {
+    text-align: center;
+
+    font-size: 22px;
+
+    padding: 40px 15px;
+}
+
+/* =====================================================
+   TABLET
+   600px EN ADELANTE
+   ===================================================== */
+
+@media (min-width: 600px) {
+
+    main {
+        padding: 25px;
+    }
+
+    .encabezado {
+        padding: 18px 25px;
+    }
+
+    .encabezado h1 {
+        font-size: 32px;
+    }
+
+    .encabezado button {
+        width: 65px;
+        height: 65px;
+
+        font-size: 34px;
+    }
+
+    main h2 {
+        font-size: 26px;
+    }
+
+    .grilla {
+        gap: 18px;
+
+        max-width: 850px;
+    }
+
+    .tarjeta {
+        min-height: 230px;
+    }
+
+    .tarjeta img {
+        width: 135px;
+        height: 135px;
+    }
+
+    .tarjeta span {
+        font-size: 23px;
+    }
+
+    #mensaje-seleccionado {
+        font-size: 26px;
+        min-height: 90px;
+    }
+
+    .navegacion-paginas {
+        gap: 20px;
+    }
+
+    .navegacion-paginas button {
+        min-width: 140px;
+    }
+
+    #mensaje-final {
+        font-size: 32px;
+        min-height: 130px;
+    }
+
+    .boton-comenzar {
+        max-width: 350px;
+    }
+
+    .tarjeta-historial {
+        padding: 22px;
+    }
+
+    .texto-historial strong {
+        font-size: 25px;
+    }
+
+    .texto-historial span {
+        font-size: 18px;
+    }
+}
+
+/* =====================================================
+   COMPUTADORA
+   900px EN ADELANTE
+   ===================================================== */
+
+@media (min-width: 900px) {
+
+    .pantalla-inicio h1 {
+        font-size: 55px;
+    }
+
+    .pantalla-inicio p {
+        font-size: 25px;
+    }
+
+    .grilla {
+        grid-template-columns: repeat(3, 1fr);
+
+        max-width: 1000px;
+
+        gap: 20px;
+    }
+
+    .tarjeta {
+        min-height: 260px;
+    }
+
+    .tarjeta img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .tarjeta span {
+        font-size: 25px;
+    }
+
+    #mensaje-seleccionado {
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .boton-comenzar:hover,
+    .tarjeta:hover,
+    .boton-reproducir:hover,
+    .encabezado button:hover,
+    .navegacion-paginas button:hover {
+        background-color: #eeeeee;
+    }
+
+    .boton-comenzar:hover,
+    .tarjeta:hover {
+        transform: scale(1.02);
+    }
+}
+
+/* =====================================================
+   PANTALLAS MUY GRANDES
+   ===================================================== */
+
+@media (min-width: 1200px) {
+
+    .grilla {
+        max-width: 1050px;
+    }
+
+    .tarjeta {
+        min-height: 280px;
+    }
+
+    .tarjeta img {
+        width: 170px;
+        height: 170px;
+    }
+
+    .tarjeta span {
+        font-size: 27px;
+    }
+}
+/* =====================================================
+   PANTALLA DE CONSTRUCCIÓN DEL MENSAJE
+   ===================================================== */
+
+.seccion-mensaje {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto 20px;
+}
+
+.seccion-mensaje h2,
+.seccion-pictogramas h2 {
+    margin-bottom: 12px;
+}
+
+
+/* ---------- BOTÓN BORRAR ---------- */
+
+.boton-borrar {
+    display: block;
+
+    width: 100%;
+    max-width: 320px;
+
+    min-height: 60px;
+
+    margin: 15px auto;
+
+    padding: 12px;
+
+    font-size: 19px;
+    font-weight: bold;
+
+    border: 2px solid #222;
+    border-radius: 15px;
+
+    background-color: white;
+
+    cursor: pointer;
+}
+
+
+/* ---------- PICTOGRAMAS ---------- */
+
+.seccion-pictogramas {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto;
+}
+
+
+/* ---------- PAGINACIÓN ---------- */
+
+.navegacion-paginas {
+    flex-wrap: wrap;
+}
+
+
+/* =====================================================
+   CELULAR
+   ===================================================== */
+
+@media (max-width: 599px) {
+
+    .seccion-mensaje h2,
+    .seccion-pictogramas h2 {
+        font-size: 21px;
+    }
+
+    .seccion-pictogramas .tarjeta {
+        min-height: 190px;
+    }
+
+    .seccion-pictogramas .tarjeta img {
+        width: 110px;
+        height: 110px;
+    }
+
+    .seccion-pictogramas .tarjeta span {
+        font-size: 19px;
+    }
+
+    #mensaje-seleccionado {
+        min-height: 85px;
+
+        padding: 15px;
+
+        font-size: 22px;
+
+        line-height: 1.3;
+    }
+
+    .boton-borrar {
+        font-size: 18px;
+    }
+
+}
+
+
+/* =====================================================
+   TABLET
+   ===================================================== */
+
+@media (min-width: 600px) {
+
+    .seccion-mensaje {
+        max-width: 900px;
+    }
+
+    .seccion-pictogramas {
+        max-width: 900px;
+    }
+
+    .seccion-pictogramas .tarjeta {
+        min-height: 240px;
+    }
+
+    .seccion-pictogramas .tarjeta img {
+        width: 145px;
+        height: 145px;
+    }
+
+    .seccion-pictogramas .tarjeta span {
+        font-size: 24px;
+    }
+
+}
+
+
+/* =====================================================
+   COMPUTADORA
+   ===================================================== */
+
+@media (min-width: 900px) {
+
+    .seccion-pictogramas .grilla {
+        grid-template-columns: repeat(2, 1fr);
+
+        max-width: 900px;
+    }
+
+    .seccion-pictogramas .tarjeta {
+        min-height: 270px;
+    }
+
+    .seccion-pictogramas .tarjeta img {
+        width: 165px;
+        height: 165px;
+    }
+
+    .seccion-pictogramas .tarjeta span {
+        font-size: 26px;
+    }
+
+}
+/* =====================================================
+   PANTALLA DE REPRODUCCIÓN
+   ===================================================== */
+
+.pantalla-reproduccion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+}
+
+
+/* ---------- MENSAJE CONSTRUIDO ---------- */
+
+.mensaje-construido {
+    width: 100%;
+    max-width: 1000px;
+
+    text-align: center;
+}
+
+
+/* ---------- PICTOGRAMAS FINALES ---------- */
+
+.pictogramas-finales {
+    display: flex;
+
+    justify-content: center;
+    align-items: stretch;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    width: 100%;
+
+    margin: 20px auto;
+}
+
+
+.pictograma-final {
+    width: 120px;
+    min-height: 145px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px;
+
+    background-color: white;
+
+    border: 3px solid #222;
+    border-radius: 18px;
+}
+
+
+.pictograma-final img {
+    width: 85px;
+    height: 85px;
+
+    object-fit: contain;
+}
+
+
+.pictograma-final span {
+    font-size: 18px;
+    font-weight: bold;
+
+    text-align: center;
+}
+
+
+/* ---------- TEXTO FINAL ---------- */
+
+#mensaje-final {
+    margin: 20px auto;
+}
+
+
+/* ---------- BOTONES ---------- */
+
+.acciones-mensaje {
+    width: 100%;
+    max-width: 400px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    margin: 10px auto 30px;
+}
+
+
+.boton-accion {
+    width: 100%;
+
+    min-height: 75px;
+
+    padding: 15px;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    border: 2px solid #222;
+    border-radius: 18px;
+
+    background-color: white;
+
+    cursor: pointer;
+}
+
+
+.boton-accion:active {
+    transform: scale(0.97);
+}
+
+
+.boton-volver {
+    margin-top: 5px;
+}
+
+
+/* =====================================================
+   TABLET
+   ===================================================== */
+
+@media (min-width: 600px) {
+
+    .pictogramas-finales {
+        gap: 20px;
+    }
+
+
+    .pictograma-final {
+        width: 160px;
+        min-height: 190px;
+    }
+
+
+    .pictograma-final img {
+        width: 120px;
+        height: 120px;
+    }
+
+
+    .pictograma-final span {
+        font-size: 21px;
+    }
+
+
+    .acciones-mensaje {
+        max-width: 450px;
+    }
+
+
+    .boton-accion {
+        min-height: 80px;
+
+        font-size: 24px;
+    }
+
+}
+
+
+/* =====================================================
+   COMPUTADORA
+   ===================================================== */
+
+@media (min-width: 900px) {
+
+    .pictogramas-finales {
+        gap: 25px;
+    }
+
+
+    .pictograma-final {
+        width: 180px;
+        min-height: 220px;
+    }
+
+
+    .pictograma-final img {
+        width: 145px;
+        height: 145px;
+    }
+
+
+    .pictograma-final span {
+        font-size: 23px;
+    }
+
+
+    .boton-accion:hover {
+        background-color: #eeeeee;
+    }
+
+}
+/* ============================= */
+/* CONFIGURACIÓN */
+/* ============================= */
+
+.boton-configuracion {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    width: 60px;
+    height: 60px;
+
+    border: 2px solid #222;
+    border-radius: 15px;
+
+    background-color: white;
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+    transition: transform 0.15s,
+                background-color 0.15s;
+}
+
+.boton-configuracion:active {
+    transform: scale(0.92);
+}
+
+.menu-configuracion {
+    width: 100%;
+    max-width: 700px;
+
+    margin: 30px auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.opcion-configuracion {
+    width: 100%;
+    min-height: 90px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 15px 20px;
+
+    border: 3px solid #222;
+    border-radius: 18px;
+
+    background-color: white;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: transform 0.15s,
+                background-color 0.15s;
+}
+
+.icono-configuracion {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    font-size: 32px;
+}
+
+.opcion-configuracion:active {
+    transform: scale(0.97);
+}
+
+@media (min-width: 900px) {
+
+    .boton-configuracion:hover {
+        background-color: #eeeeee;
+        transform: rotate(15deg);
+    }
+
+    .opcion-configuracion:hover {
+        background-color: #eeeeee;
+        transform: scale(1.02);
+    }
+
+}
+/* ============================= */
+/* EDITAR PICTOGRAMAS */
+/* ============================= */
+
+#contenedor-categorias-edicion .tarjeta small {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+#contenedor-categorias-edicion .tarjeta {
+    min-height: 200px;
+}
+
+@media (min-width: 600px) {
+
+    #contenedor-categorias-edicion .tarjeta {
+        min-height: 250px;
+    }
+
+    #contenedor-categorias-edicion .tarjeta small {
+        font-size: 18px;
+    }
+
+}
+/* ============================= */
+/* LISTA DE PICTOGRAMAS */
+/* ============================= */
+
+.tarjeta-edicion {
+    min-height: 230px;
+    padding: 15px;
+}
+
+.tarjeta-edicion small {
+    font-size: 16px;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+.boton-editar-pictograma {
+    min-width: 140px;
+    min-height: 50px;
+
+    padding: 10px 15px;
+
+    border: 2px solid #222;
+    border-radius: 12px;
+
+    background-color: white;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.boton-editar-pictograma:active {
+    transform: scale(0.95);
+}
+
+.boton-agregar-pictograma {
+    display: block;
+
+    margin: 30px auto;
+
+    max-width: 350px;
+}
+
+@media (min-width: 600px) {
+
+    .tarjeta-edicion {
+        min-height: 300px;
+    }
+
+    .tarjeta-edicion small {
+        font-size: 18px;
+    }
+
+    .boton-editar-pictograma {
+        font-size: 19px;
+        min-height: 55px;
+    }
+
+}
+
+@media (min-width: 900px) {
+
+    .tarjeta-edicion:hover {
+        transform: scale(1.02);
+    }
+
+    .boton-editar-pictograma:hover {
+        background-color: #eeeeee;
+    }
+
+}
+/* ============================= */
+/* EDITAR PICTOGRAMA */
+/* ============================= */
+
+.pantalla-editar {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.formulario-pictograma {
+    width: 100%;
+    max-width: 600px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.vista-pictograma {
+    width: 180px;
+    height: 180px;
+
+    margin: 10px auto 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: white;
+
+    border: 3px solid #222;
+    border-radius: 20px;
+}
+
+.vista-pictograma img {
+    width: 150px;
+    height: 150px;
+
+    object-fit: contain;
+}
+
+.formulario-pictograma label {
+    font-size: 20px;
+    font-weight: bold;
+
+    margin-top: 5px;
+}
+
+.formulario-pictograma input {
+    width: 100%;
+
+    min-height: 60px;
+
+    padding: 12px 15px;
+
+    border: 2px solid #222;
+    border-radius: 12px;
+
+    background-color: white;
+
+    font-size: 20px;
+}
+
+.formulario-pictograma input:focus {
+    outline: 3px solid #aaa;
+}
+
+#guardar {
+    margin: 25px auto;
+}
+
+@media (min-width: 600px) {
+
+    .vista-pictograma {
+        width: 220px;
+        height: 220px;
+    }
+
+    .vista-pictograma img {
+        width: 185px;
+        height: 185px;
+    }
+
+    .formulario-pictograma label {
+        font-size: 22px;
+    }
+
+    .formulario-pictograma input {
+        font-size: 22px;
+    }
+
+}
+/* ========================================
+   CONTROLES DE BARRIDO
+   ======================================== */
+
+.controles-barrido {
+
+    width: 100%;
+    max-width: 700px;
+
+    margin: 20px auto;
+
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    text-align: center;
+
+}
+
+
+/* Botones del barrido */
+
+.controles-barrido button {
+
+    min-height: 55px;
+
+    border: 2px solid #333;
+
+    border-radius: 12px;
+
+    background-color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+
+/* Selector de velocidad */
+
+.controles-barrido select {
+
+    min-height: 50px;
+
+    border: 2px solid #333;
+
+    border-radius: 10px;
+
+    padding: 8px;
+
+    font-size: 17px;
+
+}
+
+
+/* ========================================
+   PICTOGRAMA SELECCIONADO POR BARRIDO
+   ======================================== */
+
+.pictograma-barrido {
+
+    outline: 8px solid #000;
+
+    outline-offset: 5px;
+
+    transform: scale(1.08);
+
+    z-index: 10;
+
+    position: relative;
+
+    transition:
+        transform 0.2s ease;
+
+}
+
+
+/* Animación */
+
+@keyframes destacarBarrido {
+
+    0% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.10);
+
+    }
+
+    100% {
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+/* Cuando está seleccionado */
+
+.pictograma-barrido {
+
+    animation:
+        destacarBarrido 0.8s infinite;
+
+}
+
+
+/* ========================================
+   PANTALLAS MÁS GRANDES
+   ======================================== */
+
+@media (min-width: 700px) {
+
+    .controles-barrido {
+
+        flex-direction: row;
+
+        align-items: center;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+    }
+
+}
+
+/* CONTROLES DE BARRIDO */
+
+.controles-barrido {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+}
+
+.controles-barrido button,
+.controles-barrido select {
+    min-height: 55px;
+    border: 3px solid #333;
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* PICTOGRAMA RESALTADO */
+
+.tarjeta-pictograma.pictograma-barrido {
+    outline: 8px solid #000;
+    outline-offset: 5px;
+    transform: scale(1.06);
+    position: relative;
+    z-index: 10;
+    animation: resaltarPictograma 0.8s infinite;
+}
+
+@keyframes resaltarPictograma {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+@media (min-width: 700px) {
+
+    .controles-barrido {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+}
+/* CONTROLES DE ACCESO */
+
+.controles-barrido {
+    width: 95%;
+    max-width: 750px;
+    margin: 20px auto;
+    padding: 15px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+
+    text-align: center;
+}
+
+.controles-barrido h2 {
+    margin: 5px;
+}
+
+.controles-barrido button,
+.controles-barrido select {
+    width: 100%;
+    min-height: 55px;
+    padding: 10px;
+
+    font-size: 18px;
+    border: 2px solid #333;
+    border-radius: 12px;
+}
+
+@media (min-width: 700px) {
+
+    .controles-barrido {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .controles-barrido h2 {
+        width: 100%;
+    }
+
+    .controles-barrido button,
+    .controles-barrido select {
+        width: auto;
+    }
+
+}
+/* ========================================
+   BARRIDO DE ACCESO
+   ======================================== */
+
+.elemento-barrido {
+    outline: 7px solid #000;
+    outline-offset: 5px;
+
+    transform: scale(1.06);
+
+    position: relative;
+    z-index: 20;
+
+    animation: resaltarBarrido 0.8s infinite;
+}
+
+
+/* Los pictogramas resaltados */
+
+.tarjeta-pictograma.elemento-barrido {
+    outline: 8px solid #000;
+    outline-offset: 6px;
+}
+
+
+/* Animación */
+
+@keyframes resaltarBarrido {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.07);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* En pantallas pequeñas */
+
+@media (max-width: 699px) {
+
+    .elemento-barrido {
+        outline-width: 6px;
+        outline-offset: 4px;
+    }
+
+}
+.encabezado {
+    background-color: #FDECEC;
+}
+/* ========================================
+   FOTO DE PERFIL DEL INICIO
+   ======================================== */
+
+.perfil-inicio {
+    width: 180px;
+    height: 180px;
+
+    margin: 20px auto;
+
+    border-radius: 50%;
+
+    background-color: white;
+
+    border: 5px solid #333;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+
+.perfil-inicio img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
