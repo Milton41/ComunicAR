@@ -27,20 +27,7 @@ const vista =
 
 
 // ==========================================
-// VERIFICAR ID
-// ==========================================
-
-if (!id) {
-
-    alert(
-        "No se recibió el ID del pictograma."
-    );
-
-}
-
-
-// ==========================================
-// CARGAR PICTOGRAMAS
+// CARGAR PICTOGRAMA
 // ==========================================
 
 fetch("datos/pictogramas.json")
@@ -63,10 +50,22 @@ fetch("datos/pictogramas.json")
         );
 
 
-        console.log(
-            "Pictogramas:",
-            pictogramas
-        );
+        // ==========================================
+        // BUSCAR SI YA HAY CAMBIOS GUARDADOS
+        // ==========================================
+
+        const datosGuardados =
+            localStorage.getItem(
+                "pictogramasPersonalizados"
+            );
+
+
+        if (datosGuardados) {
+
+            pictogramas =
+                JSON.parse(datosGuardados);
+
+        }
 
 
         // ==========================================
@@ -160,6 +159,7 @@ imagen.addEventListener(
             vista.innerHTML = "";
 
             return;
+
         }
 
 
@@ -176,19 +176,194 @@ imagen.addEventListener(
 
 
 // ==========================================
-// GUARDAR
+// GUARDAR CAMBIOS
 // ==========================================
 
 document.getElementById(
     "guardar"
 ).addEventListener(
     "click",
-    function() {
+    async function() {
 
-        alert(
-            "La carga funciona correctamente. La función de guardar la agregamos en el siguiente paso."
-        );
+        // ==========================================
+        // OBTENER DATOS
+        // ==========================================
+
+        const nuevoNombre =
+            nombre.value.trim();
+
+
+        const nuevaPalabra =
+            palabra.value.trim();
+
+
+        const nuevaImagen =
+            imagen.value.trim();
+
+
+        // ==========================================
+        // VALIDAR CAMPOS
+        // ==========================================
+
+        if (
+            nuevoNombre === "" ||
+            nuevaPalabra === "" ||
+            nuevaImagen === ""
+        ) {
+
+            alert(
+                "Completá todos los campos."
+            );
+
+            return;
+        }
+
+
+        // ==========================================
+        // CONFIRMAR
+        // ==========================================
+
+        const confirmar =
+            confirm(
+                "¿Querés guardar los cambios?"
+            );
+
+
+        if (!confirmar) {
+            return;
+        }
+
+
+        try {
+
+            let pictogramas = [];
+
+
+            // ==========================================
+            // BUSCAR DATOS PERSONALIZADOS
+            // ==========================================
+
+            const datosGuardados =
+                localStorage.getItem(
+                    "pictogramasPersonalizados"
+                );
+
+
+            if (datosGuardados) {
+
+                pictogramas =
+                    JSON.parse(datosGuardados);
+
+            } else {
+
+                // ==========================================
+                // CARGAR JSON ORIGINAL
+                // ==========================================
+
+                const respuesta =
+                    await fetch(
+                        "datos/pictogramas.json"
+                    );
+
+
+                if (!respuesta.ok) {
+
+                    throw new Error(
+                        "No se pudo cargar pictogramas.json"
+                    );
+
+                }
+
+
+                pictogramas =
+                    await respuesta.json();
+
+            }
+
+
+            // ==========================================
+            // BUSCAR PICTOGRAMA
+            // ==========================================
+
+            const posicion =
+                pictogramas.findIndex(
+                    function(item) {
+
+                        return String(
+                            item.id_pictograma
+                        ) === String(id);
+
+                    }
+                );
+
+
+            if (posicion === -1) {
+
+                alert(
+                    "No se encontró el pictograma."
+                );
+
+                return;
+            }
+
+
+            // ==========================================
+            // MODIFICAR
+            // ==========================================
+
+            pictogramas[posicion].nombre =
+                nuevoNombre;
+
+
+            pictogramas[posicion].texto_voz =
+                nuevaPalabra;
+
+
+            pictogramas[posicion].imagen =
+                nuevaImagen;
+
+
+            // ==========================================
+            // GUARDAR
+            // ==========================================
+
+            localStorage.setItem(
+                "pictogramasPersonalizados",
+                JSON.stringify(pictogramas)
+            );
+
+
+            console.log(
+                "Pictograma guardado:",
+                pictogramas[posicion]
+            );
+
+
+            alert(
+                "✅ Cambios guardados correctamente."
+            );
+
+
+            // ==========================================
+            // VOLVER A LA LISTA
+            // ==========================================
+
+            history.back();
+
+        } catch (error) {
+
+            console.error(
+                "ERROR AL GUARDAR:",
+                error
+            );
+
+
+            alert(
+                "No se pudieron guardar los cambios."
+            );
+
+        }
 
     }
 );
-
+`
