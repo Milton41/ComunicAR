@@ -1565,7 +1565,7 @@ main > button:not(.boton-comenzar) {
 }
 
 .boton-reproducir,
-.boton-borrar {
+.boton-borrar-historial {
     border: 3px solid #333;
     background-color: white;
     border-radius: 12px;
@@ -1576,10 +1576,10 @@ main > button:not(.boton-comenzar) {
 }
 
 .boton-reproducir:hover,
-.boton-borrar:hover {
+.boton-borrar-historial:hover {
     transform: scale(1.08);
 }
 
-.boton-borrar {
+.boton-borrar-historial {
     background-color: #ffdede;
 }
