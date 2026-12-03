@@ -1,19 +1,15 @@
-const contenedor =
-    document.getElementById(
-        "contenedor-categorias-edicion"
-    );
+```javascript
+const contenedor = document.getElementById(
+    "contenedor-categorias-edicion"
+);
 
 
 // ==========================================
 // CARGAR CATEGORÍAS
 // ==========================================
 
-async function cargarCategorias() {
-
-    try {
-
-        const respuesta =
-            await fetch("datos/categorias.json");
+fetch("datos/categorias.json")
+    .then(function(respuesta) {
 
         if (!respuesta.ok) {
             throw new Error(
@@ -21,8 +17,15 @@ async function cargarCategorias() {
             );
         }
 
-        const categorias =
-            await respuesta.json();
+        return respuesta.json();
+
+    })
+    .then(function(categorias) {
+
+        console.log(
+            "Categorías para edición:",
+            categorias
+        );
 
         contenedor.innerHTML = "";
 
@@ -32,9 +35,13 @@ async function cargarCategorias() {
             const tarjeta =
                 document.createElement("button");
 
+
             tarjeta.classList.add(
                 "tarjeta"
             );
+
+
+            tarjeta.type = "button";
 
 
             tarjeta.innerHTML = `
@@ -54,13 +61,16 @@ async function cargarCategorias() {
             `;
 
 
-            tarjeta.onclick = function() {
+            tarjeta.addEventListener(
+                "click",
+                function() {
 
-                location.href =
-                    "editar-lista-pictogramas.html?categoria="
-                    + categoria.id_categoria;
+                    window.location.href =
+                        "editar-lista-pictogramas.html?categoria="
+                        + categoria.id_categoria;
 
-            };
+                }
+            );
 
 
             contenedor.appendChild(
@@ -69,31 +79,23 @@ async function cargarCategorias() {
 
         });
 
-    } catch (error) {
+    })
+    .catch(function(error) {
 
         console.error(
-            "Error al cargar categorías:",
+            "ERROR:",
             error
         );
 
+
         contenedor.innerHTML = `
+
             <p>
                 No se pudieron cargar
                 las categorías.
             </p>
+
         `;
 
-    }
-
-}
-
-
-// ==========================================
-// INICIAR
-// ==========================================
-
-document.addEventListener(
-    "DOMContentLoaded",
-    cargarCategorias
-);
-
+    });
+```
