@@ -4,32 +4,20 @@ async function cargarCategorias() {
 
     try {
 
-        console.log("Iniciando base de datos...");
+        console.log("Cargando categorías desde JSON...");
 
-        // Iniciar SQLite
-        const resultado = await iniciarBaseDatos();
+        const respuesta = await fetch("datos/categorias.json");
 
-        if (!resultado) {
-            throw new Error("No se pudo iniciar SQLite");
+        if (!respuesta.ok) {
+            throw new Error("No se pudo cargar categorias.json");
         }
 
-        console.log("SQLite iniciado correctamente.");
-
-        // Consultar las categorías
-        const resultadoCategorias = await CapacitorSQLite.query({
-            database: "comunicar",
-            statement: "SELECT * FROM categorias ORDER BY id_categoria",
-            values: []
-        });
-
-        const categorias = resultadoCategorias.values;
+        const categorias = await respuesta.json();
 
         console.log("Categorías recibidas:", categorias);
 
-        // Limpiar el contenedor
         contenedor.innerHTML = "";
 
-        // Mostrar categorías
         categorias.forEach(categoria => {
 
             const tarjeta = document.createElement("button");
@@ -37,19 +25,20 @@ async function cargarCategorias() {
             tarjeta.classList.add("tarjeta");
 
             tarjeta.innerHTML = `
-                <img src="imagenes/${categoria.imagen}">
+                <img src="imagenes/${categoria.imagen}" alt="${categoria.nombre}">
                 <span>${categoria.nombre}</span>
             `;
 
             tarjeta.onclick = function() {
 
-                location.href =
+                window.location.href =
                     "mensaje.html?categoria=" +
                     categoria.id_categoria;
 
             };
 
             contenedor.appendChild(tarjeta);
+
         });
 
     } catch (error) {
@@ -58,9 +47,9 @@ async function cargarCategorias() {
 
         contenedor.innerHTML =
             "<p>No se pudieron cargar las categorías.</p>";
+
     }
+
 }
 
-
-// Esperar a que la página esté cargada
 document.addEventListener("DOMContentLoaded", cargarCategorias);
