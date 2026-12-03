@@ -4,6 +4,10 @@ const contenedorPictogramas =
     document.getElementById("pictogramas-finales");
 
 
+// ========================================
+// CARGAR MENSAJE SELECCIONADO
+// ========================================
+
 const seleccionados = JSON.parse(
     localStorage.getItem("mensajeSeleccionado") || "[]"
 );
@@ -12,13 +16,11 @@ const seleccionados = JSON.parse(
 let texto = "";
 
 
-/* =====================================================
-   MOSTRAR MENSAJE
-   ===================================================== */
+// ========================================
+// MOSTRAR MENSAJE
+// ========================================
 
 if (seleccionados.length > 0) {
-
-    /* Crear el texto */
 
     texto = seleccionados.map(function(pictograma) {
 
@@ -34,24 +36,38 @@ if (seleccionados.length > 0) {
     mensajeFinal.textContent = texto;
 
 
-    /* Mostrar pictogramas */
+    // Mostrar pictogramas
+
+    contenedorPictogramas.innerHTML = "";
 
     seleccionados.forEach(function(pictograma) {
 
-        const tarjeta = document.createElement("div");
+        const tarjeta =
+            document.createElement("div");
 
-        tarjeta.classList.add("pictograma-final");
+        tarjeta.classList.add(
+            "pictograma-final"
+        );
 
 
         tarjeta.innerHTML = `
-            <img src="imagenes/${pictograma.imagen}">
-            <span>${pictograma.nombre}</span>
+            <img
+                src="imagenes/${pictograma.imagen}"
+                alt="${pictograma.nombre}"
+            >
+
+            <span>
+                ${pictograma.nombre}
+            </span>
         `;
 
 
-        contenedorPictogramas.appendChild(tarjeta);
+        contenedorPictogramas.appendChild(
+            tarjeta
+        );
 
     });
+
 
 } else {
 
@@ -61,15 +77,17 @@ if (seleccionados.length > 0) {
 }
 
 
-/* =====================================================
-   REPRODUCIR MENSAJE
-   ===================================================== */
+// ========================================
+// REPRODUCIR MENSAJE
+// ========================================
 
 function reproducirMensaje() {
 
     if (!texto) {
 
-        alert("No hay ningún mensaje para reproducir.");
+        alert(
+            "No hay ningún mensaje para reproducir."
+        );
 
         return;
     }
@@ -95,90 +113,89 @@ function reproducirMensaje() {
 }
 
 
-/* =====================================================
-   GUARDAR FRASE
-   ===================================================== */
+// ========================================
+// GUARDAR FRASE
+// ========================================
 
 function guardarFrase() {
 
     if (seleccionados.length === 0) {
 
-        alert("No hay ningún mensaje para guardar.");
+        alert(
+            "No hay ningún mensaje para guardar."
+        );
 
         return;
     }
 
 
-    const datos = {
+    // ========================================
+    // OBTENER HISTORIAL ACTUAL
+    // ========================================
 
-        id_usuario: 1,
+    let frasesGuardadas =
+        JSON.parse(
+            localStorage.getItem(
+                "frasesGuardadas"
+            ) || "[]"
+        );
 
-        texto: texto,
 
-        pictogramas: seleccionados
+    // ========================================
+    // CREAR NUEVA FRASE
+    // ========================================
+
+    const nuevaFrase = {
+
+        id_frase:
+            Date.now(),
+
+        id_usuario:
+            1,
+
+        texto:
+            texto,
+
+        pictogramas:
+            seleccionados,
+
+        fecha:
+            new Date().toLocaleString(
+                "es-AR"
+            )
 
     };
 
 
-    console.log(
-        "Datos que se van a guardar:",
-        datos
+    // ========================================
+    // AGREGAR FRASE
+    // ========================================
+
+    frasesGuardadas.push(
+        nuevaFrase
     );
 
 
-    fetch("php/guardar_frase.php", {
+    // ========================================
+    // GUARDAR EN EL NAVEGADOR
+    // ========================================
 
-        method: "POST",
-
-        headers: {
-
-            "Content-Type":
-                "application/json"
-
-        },
-
-        body: JSON.stringify(datos)
-
-    })
+    localStorage.setItem(
+        "frasesGuardadas",
+        JSON.stringify(
+            frasesGuardadas
+        )
+    );
 
 
-    .then(respuesta => respuesta.json())
+    console.log(
+        "Frase guardada:",
+        nuevaFrase
+    );
 
 
-    .then(resultado => {
-
-        console.log(
-            "Respuesta del servidor:",
-            resultado
-        );
-
-
-        if (resultado.ok) {
-
-            alert(
-                "Frase guardada correctamente."
-            );
-
-        } else {
-
-            alert(
-                "Error: " +
-                resultado.mensaje
-            );
-
-        }
-
-    })
-
-
-    .catch(error => {
-
-        console.error(error);
-
-        alert(
-            "No se pudo guardar la frase."
-        );
-
-    });
+    alert(
+        "Frase guardada correctamente."
+    );
 
 }
