@@ -1,4 +1,3 @@
-```javascript
 const contenedor = document.getElementById("contenedor-historial");
 
 function cargarHistorial() {
