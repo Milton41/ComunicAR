@@ -1,4 +1,3 @@
-```javascript
 const contenedor = document.getElementById("contenedor-historial");
 
 
@@ -277,4 +276,3 @@ document.addEventListener(
     "DOMContentLoaded",
     cargarHistorial
 );
-```
