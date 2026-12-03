@@ -1,12 +1,14 @@
-const contenedor =
-    document.getElementById(
-        "contenedor-pictogramas-edicion"
-    );
+```javascript
+const contenedor = document.getElementById(
+    "contenedor-pictogramas-edicion"
+);
+
 
 const parametros =
     new URLSearchParams(
         window.location.search
     );
+
 
 const categoria =
     parametros.get("categoria");
@@ -16,79 +18,62 @@ const categoria =
 // CARGAR PICTOGRAMAS
 // ==========================================
 
-async function cargarPictogramas() {
+fetch("datos/pictogramas.json")
+    .then(function(respuesta) {
 
-    try {
+        if (!respuesta.ok) {
+            throw new Error(
+                "No se pudo cargar pictogramas.json"
+            );
+        }
 
-        let pictogramas = [];
+        return respuesta.json();
+
+    })
+    .then(function(pictogramas) {
+
+        console.log(
+            "Todos los pictogramas:",
+            pictogramas
+        );
 
 
         // ==========================================
-        // BUSCAR MODIFICACIONES
+        // FILTRAR CATEGORÍA
         // ==========================================
 
-        const datosGuardados =
-            localStorage.getItem(
-                "pictogramasPersonalizados"
+        const pictogramasCategoria =
+            pictogramas.filter(
+                function(pictograma) {
+
+                    return String(
+                        pictograma.id_categoria
+                    ) === String(categoria);
+
+                }
             );
 
 
-        if (datosGuardados) {
-
-            pictogramas =
-                JSON.parse(datosGuardados);
-
-        } else {
-
-            // ==========================================
-            // CARGAR DESDE JSON
-            // ==========================================
-
-            const respuesta =
-                await fetch(
-                    "datos/pictogramas.json"
-                );
-
-            if (!respuesta.ok) {
-                throw new Error(
-                    "No se pudo cargar pictogramas.json"
-                );
-            }
-
-            pictogramas =
-                await respuesta.json();
-
-        }
-
-
-        // ==========================================
-        // FILTRAR POR CATEGORÍA
-        // ==========================================
-
-        pictogramas =
-            pictogramas.filter(function(pictograma) {
-
-                return String(
-                    pictograma.id_categoria
-                ) === String(categoria);
-
-            });
+        console.log(
+            "Pictogramas de la categoría:",
+            pictogramasCategoria
+        );
 
 
         contenedor.innerHTML = "";
 
 
-        // ==========================================
-        // SI NO HAY PICTOGRAMAS
-        // ==========================================
-
-        if (pictogramas.length === 0) {
+        if (
+            pictogramasCategoria.length === 0
+        ) {
 
             contenedor.innerHTML = `
+
                 <p>
                     No hay pictogramas
                     en esta categoría.
                 </p>
+
             `;
 
             return;
@@ -99,25 +84,17 @@ async function cargarPictogramas() {
         // MOSTRAR PICTOGRAMAS
         // ==========================================
 
-        pictogramas.forEach(
+        pictogramasCategoria.forEach(
             function(pictograma) {
 
                 const tarjeta =
-                    document.createElement(
-                        "div"
-                    );
+                    document.createElement("div");
 
 
                 tarjeta.classList.add(
                     "tarjeta",
                     "tarjeta-edicion"
                 );
-
-
-                const textoVoz =
-                    pictograma.texto_voz ||
-                    pictograma.palabra ||
-                    pictograma.nombre;
 
 
                 tarjeta.innerHTML = `
@@ -132,10 +109,11 @@ async function cargarPictogramas() {
 
                     <small>
                         Palabra:
-                        ${textoVoz}
+                        ${pictograma.texto_voz}
                     </small>
 
                     <button
+                        type="button"
                         class="boton-editar-pictograma">
 
                         ✏️ EDITAR
@@ -151,16 +129,16 @@ async function cargarPictogramas() {
                     );
 
 
-                botonEditar.onclick =
-                    function(evento) {
+                botonEditar.addEventListener(
+                    "click",
+                    function() {
 
-                        evento.stopPropagation();
+                        window.location.href =
+                            "editar-pictograma.html?id="
+                            + pictograma.id_pictograma;
 
-                        editarPictograma(
-                            pictograma.id_pictograma
-                        );
-
-                    };
+                    }
+                );
 
 
                 contenedor.appendChild(
@@ -170,46 +148,23 @@ async function cargarPictogramas() {
             }
         );
 
-
-    } catch (error) {
+    })
+    .catch(function(error) {
 
         console.error(
-            "Error al cargar pictogramas:",
+            "ERROR:",
             error
         );
 
 
         contenedor.innerHTML = `
+
             <p>
                 No se pudieron cargar
                 los pictogramas.
             </p>
+
         `;
 
-    }
-
-}
-
-
-// ==========================================
-// EDITAR PICTOGRAMA
-// ==========================================
-
-function editarPictograma(id) {
-
-    location.href =
-        "editar-pictograma.html?id="
-        + id;
-
-}
-
-
-// ==========================================
-// INICIAR
-// ==========================================
-
-document.addEventListener(
-    "DOMContentLoaded",
-    cargarPictogramas
-);
-
+    });
+```
