@@ -13,7 +13,6 @@ const seleccionados = JSON.parse(
     localStorage.getItem("mensajeSeleccionado") || "[]"
 );
 
-
 let texto = "";
 
 
@@ -132,7 +131,7 @@ function guardarFrase() {
     }
 
 
-    // Obtener las frases guardadas actualmente
+    // Obtener frases guardadas
 
     let frasesGuardadas = JSON.parse(
         localStorage.getItem("frasesGuardadas") || "[]"
@@ -175,7 +174,7 @@ function guardarFrase() {
 
 
     // ========================================
-    // GUARDAR EN EL NAVEGADOR
+    // GUARDAR EN LOCALSTORAGE
     // ========================================
 
     localStorage.setItem(
